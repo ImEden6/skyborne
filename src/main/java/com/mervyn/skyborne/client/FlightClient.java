@@ -5,7 +5,9 @@ import com.mervyn.skyborne.FlightData;
 import com.mervyn.skyborne.Skyborne;
 import com.mervyn.skyborne.WingStyle;
 import com.mervyn.skyborne.WingsItem;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -83,5 +85,19 @@ public class FlightClient {
     static void camera(ViewportEvent.ComputeCameraAngles event) {
         float r = Mth.lerp((float) event.getPartialTick(), prevRoll, roll);
         if (Math.abs(r) > 0.01f) event.setRoll(event.getRoll() + r);
+    }
+
+    static void hud(GuiGraphics g, DeltaTracker delta) {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        if (player == null || mc.options.hideGui) return;
+        ItemStack stack = WingsItem.worn(player).orElse(ItemStack.EMPTY);
+        if (!(stack.getItem() instanceof WingsItem wings)) return;
+        FlightData data = player.getData(Skyborne.FLIGHT);
+        if (!player.isFallFlying() && data.stamina >= FlightData.MAX_STAMINA) return;
+        int w = 81, x = g.guiWidth() / 2 + 10, y = g.guiHeight() - 49;
+        int fill = (int) (w * data.stamina / FlightData.MAX_STAMINA);
+        g.fill(x - 1, y - 1, x + w + 1, y + 4, 0xA0000000);
+        g.fill(x, y, x + fill, y + 3, 0xFF000000 | wings.style.stamina);
     }
 }

@@ -63,6 +63,6 @@ public class WingsItem extends Item implements ICurioItem {
     public void curioTick(SlotContext ctx, ItemStack stack) {
         if (!(ctx.entity() instanceof Player player)) return;
         FlightData data = player.getData(Skyborne.FLIGHT);
-        data.tick();
+        data.tick(player.isFallFlying(), 0);
     }
 }

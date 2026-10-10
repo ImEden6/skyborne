@@ -6,17 +6,18 @@ import net.minecraft.world.item.Items;
 import java.util.function.Supplier;
 
 public enum WingStyle {
-    AETHER("aether", 4.8f, () -> Items.COPPER_INGOT, 0xA04E36);
+    AETHER("aether", 4.8f, () -> Items.COPPER_INGOT, 0xE0A040, 0xA04E36);
 
     public final String key;
     public final float wingspan;
     public final Supplier<Item> repair;
-    public final int tint;
+    public final int stamina, tint;
 
-    WingStyle(String key, float wingspan, Supplier<Item> repair, int tint) {
+    WingStyle(String key, float wingspan, Supplier<Item> repair, int stamina, int tint) {
         this.key = key;
         this.wingspan = wingspan;
         this.repair = repair;
+        this.stamina = stamina;
         this.tint = tint;
     }
 
