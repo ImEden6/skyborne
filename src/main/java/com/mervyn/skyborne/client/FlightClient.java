@@ -1,0 +1,74 @@
+package com.mervyn.skyborne.client;
+
+import com.mervyn.skyborne.Skyborne;
+import com.mervyn.skyborne.WingStyle;
+import com.mervyn.skyborne.WingsItem;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+
+@EventBusSubscriber(modid = Skyborne.MODID, value = Dist.CLIENT)
+public class FlightClient {
+    static final double MIN_GLIDE = 0.28;
+    static final double MAX_SOAR = 2.65;
+    static final double DIVE_EFF = 0.088;
+    static final double SWOOP_LIFT = 0.14;
+    static final double STEER = 0.12;
+
+    private static float roll, prevRoll;
+    private static float lastYaw;
+
+    @SubscribeEvent
+    static void tick(ClientTickEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null || mc.isPaused()) return;
+        LocalPlayer player = mc.player;
+        ItemStack stack = WingsItem.worn(player).orElse(ItemStack.EMPTY);
+        prevRoll = roll;
+        if (stack.getItem() instanceof WingsItem wings && player.isFallFlying()) {
+            fly(player, wings.style);
+            float yawDelta = Mth.wrapDegrees(player.getYRot() - lastYaw);
+            roll = Mth.lerp(0.15f, roll, Mth.clamp(yawDelta * 2.2f, -25f, 25f));
+        } else {
+            roll = Mth.lerp(0.2f, roll, 0f);
+        }
+        lastYaw = player.getYRot();
+    }
+
+    private static void fly(LocalPlayer player, WingStyle style) {
+        Vec3 v = player.getDeltaMovement();
+        Vec3 look = player.getLookAngle();
+        double speed = v.length();
+
+        double dive = -look.y;
+        if (dive > 0) {
+            v = v.add(look.scale(DIVE_EFF * dive));
+        } else if (speed > MIN_GLIDE) {
+            v = v.add(0, SWOOP_LIFT * -dive * Math.min(1, speed / MAX_SOAR), 0);
+        }
+
+        Vec3 flat = new Vec3(v.x, 0, v.z);
+        double flatSpeed = flat.length();
+        if (flatSpeed > 1e-3) {
+            Vec3 want = new Vec3(look.x, 0, look.z).normalize().scale(flatSpeed);
+            flat = flat.lerp(want, STEER);
+            v = new Vec3(flat.x, v.y, flat.z);
+        }
+
+        if (v.length() > MAX_SOAR) v = v.normalize().scale(MAX_SOAR);
+        player.setDeltaMovement(v);
+    }
+
+    @SubscribeEvent
+    static void camera(ViewportEvent.ComputeCameraAngles event) {
+        float r = Mth.lerp((float) event.getPartialTick(), prevRoll, roll);
+        if (Math.abs(r) > 0.01f) event.setRoll(event.getRoll() + r);
+    }
+}
