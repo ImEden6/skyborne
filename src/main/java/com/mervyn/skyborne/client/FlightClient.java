@@ -1,5 +1,7 @@
 package com.mervyn.skyborne.client;
 
+import com.mervyn.skyborne.FlapPayload;
+import com.mervyn.skyborne.FlightData;
 import com.mervyn.skyborne.Skyborne;
 import com.mervyn.skyborne.WingStyle;
 import com.mervyn.skyborne.WingsItem;
@@ -13,6 +15,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = Skyborne.MODID, value = Dist.CLIENT)
 public class FlightClient {
@@ -22,6 +25,7 @@ public class FlightClient {
     static final double SWOOP_LIFT = 0.14;
     static final double STEER = 0.12;
 
+    private static boolean jumpWasDown;
     private static float roll, prevRoll;
     private static float lastYaw;
 
@@ -31,18 +35,21 @@ public class FlightClient {
         if (mc.level == null || mc.player == null || mc.isPaused()) return;
         LocalPlayer player = mc.player;
         ItemStack stack = WingsItem.worn(player).orElse(ItemStack.EMPTY);
+        boolean jump = mc.options.keyJump.isDown();
         prevRoll = roll;
         if (stack.getItem() instanceof WingsItem wings && player.isFallFlying()) {
-            fly(player, wings.style);
+            fly(player, wings.style, jump && !jumpWasDown);
             float yawDelta = Mth.wrapDegrees(player.getYRot() - lastYaw);
             roll = Mth.lerp(0.15f, roll, Mth.clamp(yawDelta * 2.2f, -25f, 25f));
         } else {
             roll = Mth.lerp(0.2f, roll, 0f);
         }
         lastYaw = player.getYRot();
+        jumpWasDown = jump;
     }
 
-    private static void fly(LocalPlayer player, WingStyle style) {
+    private static void fly(LocalPlayer player, WingStyle style, boolean pressed) {
+        FlightData data = player.getData(Skyborne.FLIGHT);
         Vec3 v = player.getDeltaMovement();
         Vec3 look = player.getLookAngle();
         double speed = v.length();
@@ -60,6 +67,12 @@ public class FlightClient {
             Vec3 want = new Vec3(look.x, 0, look.z).normalize().scale(flatSpeed);
             flat = flat.lerp(want, STEER);
             v = new Vec3(flat.x, v.y, flat.z);
+        }
+
+        if (pressed && data.canFlap()) {
+            v = v.add(look.scale(0.6)).add(0, 0.35, 0);
+            data.flap();
+            PacketDistributor.sendToServer(new FlapPayload());
         }
 
         if (v.length() > MAX_SOAR) v = v.normalize().scale(MAX_SOAR);

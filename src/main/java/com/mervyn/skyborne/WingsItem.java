@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
@@ -56,5 +57,12 @@ public class WingsItem extends Item implements ICurioItem {
     @Override
     public boolean canEquipFromUse(SlotContext ctx, ItemStack stack) {
         return true;
+    }
+
+    @Override
+    public void curioTick(SlotContext ctx, ItemStack stack) {
+        if (!(ctx.entity() instanceof Player player)) return;
+        FlightData data = player.getData(Skyborne.FLIGHT);
+        data.tick();
     }
 }
