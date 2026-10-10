@@ -20,6 +20,8 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 import java.util.Optional;
 
 public class WingsItem extends Item implements ICurioItem {
+    public static final float HOVER_THRESHOLD = 0.42f;
+
     public final WingStyle style;
 
     public WingsItem(WingStyle style) {

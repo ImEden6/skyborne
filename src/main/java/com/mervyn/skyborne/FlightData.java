@@ -9,6 +9,7 @@ public class FlightData {
     public float stamina = MAX_STAMINA;
     public int cooldown;
     public int flapTicks;
+    public float hoverBlend;
 
     public boolean canFlap() {
         return cooldown <= 0 && stamina >= FLAP_COST;

@@ -23,6 +23,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public class FlightClient {
     static final double MIN_GLIDE = 0.28;
     static final double MAX_SOAR = 2.65;
+    static final double GRAVITY = 0.055;
     static final double DIVE_EFF = 0.088;
     static final double SWOOP_LIFT = 0.14;
     static final double STEER = 0.12;
@@ -40,17 +41,18 @@ public class FlightClient {
         boolean jump = mc.options.keyJump.isDown();
         prevRoll = roll;
         if (stack.getItem() instanceof WingsItem wings && player.isFallFlying()) {
-            fly(player, wings.style, jump && !jumpWasDown);
+            fly(player, wings.style, jump && !jumpWasDown, jump);
             float yawDelta = Mth.wrapDegrees(player.getYRot() - lastYaw);
             roll = Mth.lerp(0.15f, roll, Mth.clamp(yawDelta * 2.2f, -25f, 25f));
         } else {
+            player.getData(Skyborne.FLIGHT).hoverBlend = 0;
             roll = Mth.lerp(0.2f, roll, 0f);
         }
         lastYaw = player.getYRot();
         jumpWasDown = jump;
     }
 
-    private static void fly(LocalPlayer player, WingStyle style, boolean pressed) {
+    private static void fly(LocalPlayer player, WingStyle style, boolean pressed, boolean held) {
         FlightData data = player.getData(Skyborne.FLIGHT);
         Vec3 v = player.getDeltaMovement();
         Vec3 look = player.getLookAngle();
@@ -71,7 +73,15 @@ public class FlightClient {
             v = new Vec3(flat.x, v.y, flat.z);
         }
 
-        if (pressed && data.canFlap()) {
+        boolean slow = speed < WingsItem.HOVER_THRESHOLD;
+        boolean hovering = slow && held && data.stamina > 1;
+        data.hoverBlend = Mth.lerp(0.2f, data.hoverBlend, hovering ? 1f : 0f);
+        if (data.hoverBlend > 0.01f) {
+            v = new Vec3(v.x * 0.9, Mth.lerp(data.hoverBlend, v.y, GRAVITY * 0.4), v.z * 0.9);
+            if (hovering) data.stamina -= 0.6f;
+        }
+
+        if (pressed && data.canFlap() && !slow) {
             v = v.add(look.scale(0.6)).add(0, 0.35, 0);
             data.flap();
             PacketDistributor.sendToServer(new FlapPayload());
