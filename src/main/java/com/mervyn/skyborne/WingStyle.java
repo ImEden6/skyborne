@@ -6,7 +6,8 @@ import net.minecraft.world.item.Items;
 import java.util.function.Supplier;
 
 public enum WingStyle {
-    AETHER("aether", 4.8f, () -> Items.COPPER_INGOT, 0xE0A040, 0xA04E36);
+    AETHER("aether", 4.8f, () -> Items.COPPER_INGOT, 0xE0A040, 0xA04E36),
+    ANGELIC("angelic", 5.5f, () -> Items.GOLD_INGOT, 0xF5D66B, 0xE6EEFF);
 
     public final String key;
     public final float wingspan;

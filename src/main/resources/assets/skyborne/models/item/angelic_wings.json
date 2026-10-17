@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "skyborne:item/angelic_wings_dyeable",
+    "layer1": "skyborne:item/angelic_wings_frame"
+  }
+}
