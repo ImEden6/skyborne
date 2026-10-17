@@ -7,15 +7,22 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 
 @Mod(value = Skyborne.MODID, dist = Dist.CLIENT)
 public class SkyborneClient {
     public SkyborneClient(IEventBus bus, ModContainer container) {
+        bus.addListener(this::setup);
         bus.addListener(this::colors);
         bus.addListener(this::gui);
+    }
+
+    private void setup(FMLClientSetupEvent event) {
+        Skyborne.WINGS.values().forEach(w -> CuriosRendererRegistry.register(w.get(), WingCurioRenderer::new));
     }
 
     private void colors(RegisterColorHandlersEvent.Item event) {

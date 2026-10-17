@@ -53,7 +53,8 @@ public class Skyborne {
     }
 
     private void payloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToServer(FlapPayload.TYPE, FlapPayload.CODEC, FlapPayload::handle);
+        event.registrar("1").playToServer(FlapPayload.TYPE, FlapPayload.CODEC, FlapPayload::handle)
+                .playToClient(FlappedPayload.TYPE, FlappedPayload.CODEC, FlappedPayload::handle);
     }
 
     public static ResourceLocation id(String path) {

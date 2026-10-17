@@ -6,6 +6,7 @@ import com.illusivesoulworks.caelus.api.CaelusApi;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -13,6 +14,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.constant.DataTickets;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.SlotResult;
@@ -20,10 +30,18 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.Optional;
 
-public class WingsItem extends Item implements ICurioItem {
+public class WingsItem extends Item implements GeoItem, ICurioItem {
     public static final float HOVER_THRESHOLD = 0.42f;
 
+    private static final RawAnimation FOLDED = RawAnimation.begin().thenLoop("idle_folded");
+    private static final RawAnimation SOAR = RawAnimation.begin().thenLoop("soar_glide");
+    private static final RawAnimation DIVE = RawAnimation.begin().thenLoop("dive_tuck");
+    private static final RawAnimation CLIMB = RawAnimation.begin().thenLoop("climb_spread");
+    private static final RawAnimation HOVER = RawAnimation.begin().thenLoop("hover_beat");
+    private static final RawAnimation FLAP = RawAnimation.begin().thenPlay("flap_boost").thenLoop("soar_glide");
+
     public final WingStyle style;
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public WingsItem(WingStyle style) {
         super(properties(style));
@@ -78,5 +96,33 @@ public class WingsItem extends Item implements ICurioItem {
         if (flown % 20 == 0 && stack.getDamageValue() < stack.getMaxDamage() - 2) {
             stack.hurtAndBreak(1, level, player, item -> CuriosApi.broadcastCurioBreakEvent(ctx));
         }
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "wings", 4, this::pose));
+    }
+
+    private PlayState pose(AnimationState<WingsItem> state) {
+        Entity entity = state.getData(DataTickets.ENTITY);
+        ItemStack stack = state.getData(DataTickets.ITEMSTACK);
+        if (!(entity instanceof LivingEntity living) || !living.isFallFlying()) {
+            return state.setAndContinue(FOLDED);
+        }
+        if (living instanceof Player player && player.getData(Skyborne.FLIGHT).flapTicks > 0) {
+            return state.setAndContinue(FLAP);
+        }
+        double dx = living.getX() - living.xo, dy = living.getY() - living.yo, dz = living.getZ() - living.zo;
+        double speed = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        float pitch = living.getXRot();
+        if (pitch > 35) return state.setAndContinue(DIVE);
+        if (pitch < -25) return state.setAndContinue(CLIMB);
+        if (speed < HOVER_THRESHOLD) return state.setAndContinue(HOVER);
+        return state.setAndContinue(SOAR);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
     }
 }

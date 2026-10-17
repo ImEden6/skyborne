@@ -1,0 +1,78 @@
+package com.mervyn.skyborne.client;
+
+import com.mervyn.skyborne.Skyborne;
+import com.mervyn.skyborne.WingStyle;
+import com.mervyn.skyborne.WingsItem;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.renderer.GeoArmorRenderer;
+import software.bernie.geckolib.util.Color;
+
+import java.util.EnumMap;
+import java.util.Map;
+
+public class WingRenderer extends GeoArmorRenderer<WingsItem> {
+    private static final Map<WingStyle, WingRenderer> BY_STYLE = new EnumMap<>(WingStyle.class);
+
+    final WingStyle style;
+    final ResourceLocation full;
+
+    public static WingRenderer of(WingStyle style) {
+        return BY_STYLE.computeIfAbsent(style, WingRenderer::new);
+    }
+
+    private WingRenderer(WingStyle style) {
+        super(new Model(style));
+        this.style = style;
+        String base = "textures/armor/" + style.itemId();
+        full = Skyborne.id(base + ".png");
+    }
+
+    // GeckoLib's own id overflows from entity id 512 up, so everyone in the same wings would share one animation
+    @Override
+    public long getInstanceId(WingsItem item) {
+        return -1L - getCurrentEntity().getId();
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(WingsItem item) {
+        return full;
+    }
+
+    @Override
+    public RenderType getRenderType(WingsItem item, ResourceLocation texture, MultiBufferSource buffers, float partialTick) {
+        return RenderType.entityCutoutNoCull(texture);
+    }
+
+    @Override
+    public Color getRenderColor(WingsItem item, float partialTick, int light) {
+        return Color.WHITE;
+    }
+
+    private static class Model extends GeoModel<WingsItem> {
+        private final ResourceLocation geo, anim, tex;
+
+        Model(WingStyle style) {
+            geo = Skyborne.id("geo/" + style.itemId() + ".geo.json");
+            anim = Skyborne.id("animations/" + style.itemId() + ".animation.json");
+            tex = Skyborne.id("textures/armor/" + style.itemId() + ".png");
+        }
+
+        @Override
+        public ResourceLocation getModelResource(WingsItem item) {
+            return geo;
+        }
+
+        @Override
+        public ResourceLocation getTextureResource(WingsItem item) {
+            return tex;
+        }
+
+        @Override
+        public ResourceLocation getAnimationResource(WingsItem item) {
+            return anim;
+        }
+    }
+}
