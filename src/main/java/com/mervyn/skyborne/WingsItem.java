@@ -5,6 +5,7 @@ import com.google.common.collect.Multimap;
 import com.illusivesoulworks.caelus.api.CaelusApi;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -39,6 +40,10 @@ public class WingsItem extends Item implements ICurioItem {
                 .map(SlotResult::stack);
     }
 
+    public static boolean usable(ItemStack stack) {
+        return stack.getDamageValue() < stack.getMaxDamage() - 1;
+    }
+
     @Override
     public boolean isValidRepairItem(ItemStack stack, ItemStack repair) {
         return repair.is(style.repair.get());
@@ -52,7 +57,9 @@ public class WingsItem extends Item implements ICurioItem {
     @Override
     public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext ctx, ResourceLocation id, ItemStack stack) {
         Multimap<Holder<Attribute>, AttributeModifier> map = LinkedHashMultimap.create();
-        map.put(CaelusApi.getInstance().getFallFlyingAttribute(), new AttributeModifier(id, 1.0, AttributeModifier.Operation.ADD_VALUE));
+        if (usable(stack)) {
+            map.put(CaelusApi.getInstance().getFallFlyingAttribute(), new AttributeModifier(id, 1.0, AttributeModifier.Operation.ADD_VALUE));
+        }
         return map;
     }
 
@@ -66,5 +73,10 @@ public class WingsItem extends Item implements ICurioItem {
         if (!(ctx.entity() instanceof Player player)) return;
         FlightData data = player.getData(Skyborne.FLIGHT);
         data.tick(player.isFallFlying(), 0);
+        if (!(player.level() instanceof ServerLevel level) || !player.isFallFlying()) return;
+        int flown = player.getFallFlyingTicks();
+        if (flown % 20 == 0 && stack.getDamageValue() < stack.getMaxDamage() - 2) {
+            stack.hurtAndBreak(1, level, player, item -> CuriosApi.broadcastCurioBreakEvent(ctx));
+        }
     }
 }
