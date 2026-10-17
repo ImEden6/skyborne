@@ -3,11 +3,17 @@ package com.mervyn.skyborne.client;
 import com.mervyn.skyborne.Skyborne;
 import com.mervyn.skyborne.WingStyle;
 import com.mervyn.skyborne.WingsItem;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
+import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 import software.bernie.geckolib.util.Color;
 
 import java.util.EnumMap;
@@ -17,7 +23,7 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
     private static final Map<WingStyle, WingRenderer> BY_STYLE = new EnumMap<>(WingStyle.class);
 
     final WingStyle style;
-    final ResourceLocation full;
+    final ResourceLocation full, glow;
 
     public static WingRenderer of(WingStyle style) {
         return BY_STYLE.computeIfAbsent(style, WingRenderer::new);
@@ -28,6 +34,8 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
         this.style = style;
         String base = "textures/armor/" + style.itemId();
         full = Skyborne.id(base + ".png");
+        glow = Skyborne.id(base + "_glowmask.png");
+        addRenderLayer(new GlowLayer(this));
     }
 
     // GeckoLib's own id overflows from entity id 512 up, so everyone in the same wings would share one animation
@@ -73,6 +81,23 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
         @Override
         public ResourceLocation getAnimationResource(WingsItem item) {
             return anim;
+        }
+    }
+
+    private static class GlowLayer extends GeoRenderLayer<WingsItem> {
+        private final WingRenderer owner;
+
+        GlowLayer(WingRenderer owner) {
+            super(owner);
+            this.owner = owner;
+        }
+
+        @Override
+        public void render(PoseStack pose, WingsItem item, BakedGeoModel model, RenderType type, MultiBufferSource buffers,
+                           VertexConsumer buffer, float partialTick, int light, int overlay) {
+            RenderType glowType = RenderType.entityTranslucentEmissive(owner.glow);
+            owner.reRender(model, pose, buffers, item, glowType, buffers.getBuffer(glowType), partialTick,
+                    0xF000F0, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(200, 0xFFFFFF));
         }
     }
 }
