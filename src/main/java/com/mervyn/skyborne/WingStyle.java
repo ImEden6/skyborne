@@ -9,7 +9,8 @@ public enum WingStyle {
     AETHER("aether", 4.8f, false, () -> Items.COPPER_INGOT, 0xE0A040, 0xA04E36),
     ANGELIC("angelic", 5.5f, false, () -> Items.GOLD_INGOT, 0xF5D66B, 0xE6EEFF),
     FAE("fae", 3.1f, true, () -> Items.AMETHYST_SHARD, 0xB38CFF, 0xC48CFF),
-    DRAGON("dragon", 5.6f, false, () -> Items.PHANTOM_MEMBRANE, 0xC0402F, 0xB8342A);
+    DRAGON("dragon", 5.6f, false, () -> Items.PHANTOM_MEMBRANE, 0xC0402F, 0xB8342A),
+    PHOENIX("phoenix", 5.8f, true, () -> Items.BLAZE_POWDER, 0xFF8A2A, 0xF0561A);
 
     public final String key;
     public final float wingspan;
@@ -31,6 +32,6 @@ public enum WingStyle {
     }
 
     public boolean fireproof() {
-        return this == DRAGON;
+        return this == DRAGON || this == PHOENIX;
     }
 }
