@@ -49,7 +49,8 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
     }
 
     private static Properties properties(WingStyle style) {
-        return new Properties().stacksTo(1).durability(432).rarity(Rarity.UNCOMMON);
+        Properties p = new Properties().stacksTo(1).durability(432).rarity(Rarity.UNCOMMON);
+        return style.fireproof() ? p.fireResistant() : p;
     }
 
     public static Optional<ItemStack> worn(LivingEntity entity) {
