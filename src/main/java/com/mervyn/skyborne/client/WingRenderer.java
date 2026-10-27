@@ -51,7 +51,7 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
 
     @Override
     public RenderType getRenderType(WingsItem item, ResourceLocation texture, MultiBufferSource buffers, float partialTick) {
-        return RenderType.entityCutoutNoCull(texture);
+        return style.translucent ? RenderType.entityTranslucent(texture) : RenderType.entityCutoutNoCull(texture);
     }
 
     @Override
