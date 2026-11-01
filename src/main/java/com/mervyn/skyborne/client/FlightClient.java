@@ -10,12 +10,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -31,6 +33,7 @@ public class FlightClient {
     private static boolean jumpWasDown;
     private static float roll, prevRoll;
     private static float lastYaw;
+    private static FlightSound wind, hum;
 
     @SubscribeEvent
     static void tick(ClientTickEvent.Post event) {
@@ -44,6 +47,7 @@ public class FlightClient {
             fly(player, wings.style, jump && !jumpWasDown, jump);
             float yawDelta = Mth.wrapDegrees(player.getYRot() - lastYaw);
             roll = Mth.lerp(0.15f, roll, Mth.clamp(yawDelta * 2.2f, -25f, 25f));
+            loopSounds(mc, player, wings.style);
         } else {
             player.getData(Skyborne.FLIGHT).hoverBlend = 0;
             roll = Mth.lerp(0.2f, roll, 0f);
@@ -88,13 +92,33 @@ public class FlightClient {
         }
 
         if (v.length() > MAX_SOAR) v = v.normalize().scale(MAX_SOAR);
+        data.airspeed = (float) v.length();
         player.setDeltaMovement(v);
+    }
+
+    private static void loopSounds(Minecraft mc, LocalPlayer player, WingStyle style) {
+        if (wind == null || wind.isStopped()) {
+            wind = new FlightSound(player, Skyborne.sound(style, "wind"), false);
+            mc.getSoundManager().play(wind);
+        }
+        if (hum == null || hum.isStopped()) {
+            hum = new FlightSound(player, Skyborne.sound(style, "hum"), true);
+            mc.getSoundManager().play(hum);
+        }
     }
 
     @SubscribeEvent
     static void camera(ViewportEvent.ComputeCameraAngles event) {
         float r = Mth.lerp((float) event.getPartialTick(), prevRoll, roll);
         if (Math.abs(r) > 0.01f) event.setRoll(event.getRoll() + r);
+    }
+
+    @SubscribeEvent
+    static void fov(ComputeFovModifierEvent event) {
+        Player player = event.getPlayer();
+        if (!player.isFallFlying() || WingsItem.worn(player).isEmpty()) return;
+        float speed = player.getData(Skyborne.FLIGHT).airspeed;
+        event.setNewFovModifier(event.getNewFovModifier() * (1f + Math.min(0.25f, (float) (speed / MAX_SOAR) * 0.25f)));
     }
 
     static void hud(GuiGraphics g, DeltaTracker delta) {

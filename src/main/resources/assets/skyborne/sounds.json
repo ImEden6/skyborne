@@ -23,6 +23,24 @@
       "skyborne:aether_deploy3"
     ]
   },
+  "aether_hum": {
+    "subtitle": "subtitles.skyborne.aether_hum",
+    "sounds": [
+      "skyborne:aether_hum"
+    ]
+  },
+  "aether_wind": {
+    "subtitle": "subtitles.skyborne.aether_wind",
+    "sounds": [
+      "skyborne:aether_wind"
+    ]
+  },
+  "aether_hover": {
+    "subtitle": "subtitles.skyborne.aether_hover",
+    "sounds": [
+      "skyborne:aether_hover"
+    ]
+  },
   "angelic_flap": {
     "subtitle": "subtitles.skyborne.angelic_flap",
     "sounds": [
@@ -45,6 +63,24 @@
       "skyborne:angelic_deploy",
       "skyborne:angelic_deploy2",
       "skyborne:angelic_deploy3"
+    ]
+  },
+  "angelic_hum": {
+    "subtitle": "subtitles.skyborne.angelic_hum",
+    "sounds": [
+      "skyborne:angelic_hum"
+    ]
+  },
+  "angelic_wind": {
+    "subtitle": "subtitles.skyborne.angelic_wind",
+    "sounds": [
+      "skyborne:angelic_wind"
+    ]
+  },
+  "angelic_hover": {
+    "subtitle": "subtitles.skyborne.angelic_hover",
+    "sounds": [
+      "skyborne:angelic_hover"
     ]
   },
   "fae_flap": {
@@ -71,6 +107,24 @@
       "skyborne:fae_deploy3"
     ]
   },
+  "fae_hum": {
+    "subtitle": "subtitles.skyborne.fae_hum",
+    "sounds": [
+      "skyborne:fae_hum"
+    ]
+  },
+  "fae_wind": {
+    "subtitle": "subtitles.skyborne.fae_wind",
+    "sounds": [
+      "skyborne:fae_wind"
+    ]
+  },
+  "fae_hover": {
+    "subtitle": "subtitles.skyborne.fae_hover",
+    "sounds": [
+      "skyborne:fae_hover"
+    ]
+  },
   "dragon_flap": {
     "subtitle": "subtitles.skyborne.dragon_flap",
     "sounds": [
@@ -93,6 +147,24 @@
       "skyborne:dragon_deploy",
       "skyborne:dragon_deploy2",
       "skyborne:dragon_deploy3"
+    ]
+  },
+  "dragon_hum": {
+    "subtitle": "subtitles.skyborne.dragon_hum",
+    "sounds": [
+      "skyborne:dragon_hum"
+    ]
+  },
+  "dragon_wind": {
+    "subtitle": "subtitles.skyborne.dragon_wind",
+    "sounds": [
+      "skyborne:dragon_wind"
+    ]
+  },
+  "dragon_hover": {
+    "subtitle": "subtitles.skyborne.dragon_hover",
+    "sounds": [
+      "skyborne:dragon_hover"
     ]
   },
   "phoenix_flap": {
@@ -119,6 +191,24 @@
       "skyborne:phoenix_deploy3"
     ]
   },
+  "phoenix_hum": {
+    "subtitle": "subtitles.skyborne.phoenix_hum",
+    "sounds": [
+      "skyborne:phoenix_hum"
+    ]
+  },
+  "phoenix_wind": {
+    "subtitle": "subtitles.skyborne.phoenix_wind",
+    "sounds": [
+      "skyborne:phoenix_wind"
+    ]
+  },
+  "phoenix_hover": {
+    "subtitle": "subtitles.skyborne.phoenix_hover",
+    "sounds": [
+      "skyborne:phoenix_hover"
+    ]
+  },
   "void_flap": {
     "subtitle": "subtitles.skyborne.void_flap",
     "sounds": [
@@ -141,6 +231,24 @@
       "skyborne:void_deploy",
       "skyborne:void_deploy2",
       "skyborne:void_deploy3"
+    ]
+  },
+  "void_hum": {
+    "subtitle": "subtitles.skyborne.void_hum",
+    "sounds": [
+      "skyborne:void_hum"
+    ]
+  },
+  "void_wind": {
+    "subtitle": "subtitles.skyborne.void_wind",
+    "sounds": [
+      "skyborne:void_wind"
+    ]
+  },
+  "void_hover": {
+    "subtitle": "subtitles.skyborne.void_hover",
+    "sounds": [
+      "skyborne:void_hover"
     ]
   },
   "skeletal_flap": {
@@ -167,6 +275,24 @@
       "skyborne:skeletal_deploy3"
     ]
   },
+  "skeletal_hum": {
+    "subtitle": "subtitles.skyborne.skeletal_hum",
+    "sounds": [
+      "skyborne:skeletal_hum"
+    ]
+  },
+  "skeletal_wind": {
+    "subtitle": "subtitles.skyborne.skeletal_wind",
+    "sounds": [
+      "skyborne:skeletal_wind"
+    ]
+  },
+  "skeletal_hover": {
+    "subtitle": "subtitles.skyborne.skeletal_hover",
+    "sounds": [
+      "skyborne:skeletal_hover"
+    ]
+  },
   "cyber_flap": {
     "subtitle": "subtitles.skyborne.cyber_flap",
     "sounds": [
@@ -189,6 +315,24 @@
       "skyborne:cyber_deploy",
       "skyborne:cyber_deploy2",
       "skyborne:cyber_deploy3"
+    ]
+  },
+  "cyber_hum": {
+    "subtitle": "subtitles.skyborne.cyber_hum",
+    "sounds": [
+      "skyborne:cyber_hum"
+    ]
+  },
+  "cyber_wind": {
+    "subtitle": "subtitles.skyborne.cyber_wind",
+    "sounds": [
+      "skyborne:cyber_wind"
+    ]
+  },
+  "cyber_hover": {
+    "subtitle": "subtitles.skyborne.cyber_hover",
+    "sounds": [
+      "skyborne:cyber_hover"
     ]
   }
 }

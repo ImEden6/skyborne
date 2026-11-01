@@ -10,6 +10,7 @@ public class FlightData {
     public int cooldown;
     public int flapTicks;
     public float hoverBlend;
+    public float airspeed;
 
     public boolean canFlap() {
         return cooldown <= 0 && stamina >= FLAP_COST;

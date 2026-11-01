@@ -38,7 +38,7 @@ public class Skyborne {
     static {
         for (WingStyle style : WingStyle.values()) {
             WINGS.put(style, ITEMS.register(style.itemId(), () -> new WingsItem(style)));
-            for (String kind : new String[]{"flap", "burst", "deploy"}) {
+            for (String kind : new String[]{"flap", "burst", "deploy", "hum", "wind", "hover"}) {
                 String name = style.key + "_" + kind;
                 SOUND_MAP.put(name, SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(id(name))));
             }
