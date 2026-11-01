@@ -26,6 +26,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.SlotResult;
+import top.theillusivec4.curios.api.type.capability.ICurio;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.Optional;
@@ -85,6 +86,11 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
     @Override
     public boolean canEquipFromUse(SlotContext ctx, ItemStack stack) {
         return true;
+    }
+
+    @Override
+    public ICurio.SoundInfo getEquipSound(SlotContext ctx, ItemStack stack) {
+        return new ICurio.SoundInfo(Skyborne.sound(style, "deploy"), 1f, 1f);
     }
 
     @Override

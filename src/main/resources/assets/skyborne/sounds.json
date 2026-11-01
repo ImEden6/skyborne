@@ -1,0 +1,194 @@
+{
+  "aether_flap": {
+    "subtitle": "subtitles.skyborne.aether_flap",
+    "sounds": [
+      "skyborne:aether_flap",
+      "skyborne:aether_flap2",
+      "skyborne:aether_flap3"
+    ]
+  },
+  "aether_burst": {
+    "subtitle": "subtitles.skyborne.aether_burst",
+    "sounds": [
+      "skyborne:aether_burst",
+      "skyborne:aether_burst2",
+      "skyborne:aether_burst3"
+    ]
+  },
+  "aether_deploy": {
+    "subtitle": "subtitles.skyborne.aether_deploy",
+    "sounds": [
+      "skyborne:aether_deploy",
+      "skyborne:aether_deploy2",
+      "skyborne:aether_deploy3"
+    ]
+  },
+  "angelic_flap": {
+    "subtitle": "subtitles.skyborne.angelic_flap",
+    "sounds": [
+      "skyborne:angelic_flap",
+      "skyborne:angelic_flap2",
+      "skyborne:angelic_flap3"
+    ]
+  },
+  "angelic_burst": {
+    "subtitle": "subtitles.skyborne.angelic_burst",
+    "sounds": [
+      "skyborne:angelic_burst",
+      "skyborne:angelic_burst2",
+      "skyborne:angelic_burst3"
+    ]
+  },
+  "angelic_deploy": {
+    "subtitle": "subtitles.skyborne.angelic_deploy",
+    "sounds": [
+      "skyborne:angelic_deploy",
+      "skyborne:angelic_deploy2",
+      "skyborne:angelic_deploy3"
+    ]
+  },
+  "fae_flap": {
+    "subtitle": "subtitles.skyborne.fae_flap",
+    "sounds": [
+      "skyborne:fae_flap",
+      "skyborne:fae_flap2",
+      "skyborne:fae_flap3"
+    ]
+  },
+  "fae_burst": {
+    "subtitle": "subtitles.skyborne.fae_burst",
+    "sounds": [
+      "skyborne:fae_burst",
+      "skyborne:fae_burst2",
+      "skyborne:fae_burst3"
+    ]
+  },
+  "fae_deploy": {
+    "subtitle": "subtitles.skyborne.fae_deploy",
+    "sounds": [
+      "skyborne:fae_deploy",
+      "skyborne:fae_deploy2",
+      "skyborne:fae_deploy3"
+    ]
+  },
+  "dragon_flap": {
+    "subtitle": "subtitles.skyborne.dragon_flap",
+    "sounds": [
+      "skyborne:dragon_flap",
+      "skyborne:dragon_flap2",
+      "skyborne:dragon_flap3"
+    ]
+  },
+  "dragon_burst": {
+    "subtitle": "subtitles.skyborne.dragon_burst",
+    "sounds": [
+      "skyborne:dragon_burst",
+      "skyborne:dragon_burst2",
+      "skyborne:dragon_burst3"
+    ]
+  },
+  "dragon_deploy": {
+    "subtitle": "subtitles.skyborne.dragon_deploy",
+    "sounds": [
+      "skyborne:dragon_deploy",
+      "skyborne:dragon_deploy2",
+      "skyborne:dragon_deploy3"
+    ]
+  },
+  "phoenix_flap": {
+    "subtitle": "subtitles.skyborne.phoenix_flap",
+    "sounds": [
+      "skyborne:phoenix_flap",
+      "skyborne:phoenix_flap2",
+      "skyborne:phoenix_flap3"
+    ]
+  },
+  "phoenix_burst": {
+    "subtitle": "subtitles.skyborne.phoenix_burst",
+    "sounds": [
+      "skyborne:phoenix_burst",
+      "skyborne:phoenix_burst2",
+      "skyborne:phoenix_burst3"
+    ]
+  },
+  "phoenix_deploy": {
+    "subtitle": "subtitles.skyborne.phoenix_deploy",
+    "sounds": [
+      "skyborne:phoenix_deploy",
+      "skyborne:phoenix_deploy2",
+      "skyborne:phoenix_deploy3"
+    ]
+  },
+  "void_flap": {
+    "subtitle": "subtitles.skyborne.void_flap",
+    "sounds": [
+      "skyborne:void_flap",
+      "skyborne:void_flap2",
+      "skyborne:void_flap3"
+    ]
+  },
+  "void_burst": {
+    "subtitle": "subtitles.skyborne.void_burst",
+    "sounds": [
+      "skyborne:void_burst",
+      "skyborne:void_burst2",
+      "skyborne:void_burst3"
+    ]
+  },
+  "void_deploy": {
+    "subtitle": "subtitles.skyborne.void_deploy",
+    "sounds": [
+      "skyborne:void_deploy",
+      "skyborne:void_deploy2",
+      "skyborne:void_deploy3"
+    ]
+  },
+  "skeletal_flap": {
+    "subtitle": "subtitles.skyborne.skeletal_flap",
+    "sounds": [
+      "skyborne:skeletal_flap",
+      "skyborne:skeletal_flap2",
+      "skyborne:skeletal_flap3"
+    ]
+  },
+  "skeletal_burst": {
+    "subtitle": "subtitles.skyborne.skeletal_burst",
+    "sounds": [
+      "skyborne:skeletal_burst",
+      "skyborne:skeletal_burst2",
+      "skyborne:skeletal_burst3"
+    ]
+  },
+  "skeletal_deploy": {
+    "subtitle": "subtitles.skyborne.skeletal_deploy",
+    "sounds": [
+      "skyborne:skeletal_deploy",
+      "skyborne:skeletal_deploy2",
+      "skyborne:skeletal_deploy3"
+    ]
+  },
+  "cyber_flap": {
+    "subtitle": "subtitles.skyborne.cyber_flap",
+    "sounds": [
+      "skyborne:cyber_flap",
+      "skyborne:cyber_flap2",
+      "skyborne:cyber_flap3"
+    ]
+  },
+  "cyber_burst": {
+    "subtitle": "subtitles.skyborne.cyber_burst",
+    "sounds": [
+      "skyborne:cyber_burst",
+      "skyborne:cyber_burst2",
+      "skyborne:cyber_burst3"
+    ]
+  },
+  "cyber_deploy": {
+    "subtitle": "subtitles.skyborne.cyber_deploy",
+    "sounds": [
+      "skyborne:cyber_deploy",
+      "skyborne:cyber_deploy2",
+      "skyborne:cyber_deploy3"
+    ]
+  }
+}

@@ -4,18 +4,21 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.slf4j.Logger;
 
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -27,12 +30,18 @@ public class Skyborne {
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
+    static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, MODID);
 
     public static final Map<WingStyle, DeferredItem<WingsItem>> WINGS = new EnumMap<>(WingStyle.class);
+    private static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> SOUND_MAP = new HashMap<>();
 
     static {
         for (WingStyle style : WingStyle.values()) {
             WINGS.put(style, ITEMS.register(style.itemId(), () -> new WingsItem(style)));
+            for (String kind : new String[]{"flap", "burst", "deploy"}) {
+                String name = style.key + "_" + kind;
+                SOUND_MAP.put(name, SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(id(name))));
+            }
         }
     }
 
@@ -49,6 +58,7 @@ public class Skyborne {
         ITEMS.register(bus);
         TABS.register(bus);
         ATTACHMENTS.register(bus);
+        SOUNDS.register(bus);
         bus.addListener(this::payloads);
     }
 
@@ -59,5 +69,9 @@ public class Skyborne {
 
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    }
+
+    public static SoundEvent sound(WingStyle style, String kind) {
+        return SOUND_MAP.get(style.key + "_" + kind).get();
     }
 }
