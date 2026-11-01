@@ -12,7 +12,8 @@ public enum WingStyle {
     DRAGON("dragon", 5.6f, false, () -> Items.PHANTOM_MEMBRANE, 0xC0402F, 0xB8342A),
     PHOENIX("phoenix", 5.8f, true, () -> Items.BLAZE_POWDER, 0xFF8A2A, 0xF0561A),
     VOID("void", 5.9f, true, () -> Items.POPPED_CHORUS_FRUIT, 0x9A4AE0, 0x7C38C0),
-    SKELETAL("skeletal", 5.6f, true, () -> Items.BONE, 0x9FD8E8, 0x6CA6AC);
+    SKELETAL("skeletal", 5.6f, true, () -> Items.BONE, 0x9FD8E8, 0x6CA6AC),
+    CYBER("cyber", 5.6f, true, () -> Items.QUARTZ, 0x30E0F0, 0x4FB4DC);
 
     public final String key;
     public final float wingspan;
