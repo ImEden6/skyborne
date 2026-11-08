@@ -1,10 +1,13 @@
 package com.mervyn.skyborne;
 
 import com.mojang.logging.LogUtils;
+import com.mojang.serialization.Codec;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTab;
@@ -31,6 +34,7 @@ public class Skyborne {
 
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+    static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, MODID);
     static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
     static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, MODID);
     static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MODID);
@@ -53,6 +57,9 @@ public class Skyborne {
         }
     }
 
+    public static final Supplier<DataComponentType<Integer>> BOND = COMPONENTS.register("bond",
+            () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
     public static final Supplier<AttachmentType<FlightData>> FLIGHT = ATTACHMENTS.register("flight",
             () -> AttachmentType.builder(FlightData::new).build());
 
@@ -65,6 +72,7 @@ public class Skyborne {
     public Skyborne(IEventBus bus, ModContainer container) {
         ITEMS.register(bus);
         TABS.register(bus);
+        COMPONENTS.register(bus);
         ATTACHMENTS.register(bus);
         SOUNDS.register(bus);
         PARTICLES.register(bus);

@@ -16,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -32,6 +33,7 @@ import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.type.capability.ICurio;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
+import java.util.List;
 import java.util.Optional;
 
 public class WingsItem extends Item implements GeoItem, ICurioItem {
@@ -100,7 +102,8 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
     public void curioTick(SlotContext ctx, ItemStack stack) {
         if (!(ctx.entity() instanceof Player player)) return;
         FlightData data = player.getData(Skyborne.FLIGHT);
-        data.tick(player.isFallFlying(), 0);
+        int bond = stack.getOrDefault(Skyborne.BOND, 0);
+        data.tick(player.isFallFlying(), bond / 40000f);
         if (!(player.level() instanceof ServerLevel level) || !player.isFallFlying()) {
             data.icarusHeat = Math.max(0, data.icarusHeat - 1);
             return;
@@ -108,6 +111,9 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
         int flown = player.getFallFlyingTicks();
         if (flown % 20 == 0 && stack.getDamageValue() < stack.getMaxDamage() - 2) {
             stack.hurtAndBreak(1, level, player, item -> CuriosApi.broadcastCurioBreakEvent(ctx));
+        }
+        if (flown % 200 == 0 && bond < 1000) {
+            stack.set(Skyborne.BOND, bond + 1);
         }
         boolean sunlit = level.dimension() == Level.OVERWORLD && level.isDay() && player.getY() > 200
                 && level.canSeeSky(player.blockPosition());
@@ -120,6 +126,17 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
                 stack.hurtAndBreak(10, level, player, item -> CuriosApi.broadcastCurioBreakEvent(ctx));
             }
         }
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
+        lines.add(Component.translatable("skyborne.tooltip.wingspan", String.format("%.1f", style.wingspan)).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("skyborne.tooltip.repair", style.repair.get().getDescription()).withStyle(ChatFormatting.DARK_GRAY));
+        int bond = stack.getOrDefault(Skyborne.BOND, 0);
+        String mood = bond > 600 ? "content" : bond > 150 ? "restless" : "weary";
+        lines.add(Component.translatable("skyborne.personality.mood", Component.translatable("skyborne.personality." + mood))
+                .withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC));
+        if (!usable(stack)) lines.add(Component.translatable("skyborne.tooltip.broken").withStyle(ChatFormatting.RED));
     }
 
     @Override
