@@ -11,6 +11,7 @@ public class FlightData {
     public int flapTicks;
     public float hoverBlend;
     public float airspeed;
+    public float icarusHeat;
 
     public boolean canFlap() {
         return cooldown <= 0 && stamina >= FLAP_COST;

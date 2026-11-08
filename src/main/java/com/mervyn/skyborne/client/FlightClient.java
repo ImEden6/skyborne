@@ -134,5 +134,9 @@ public class FlightClient {
         int fill = (int) (w * data.stamina / FlightData.MAX_STAMINA);
         g.fill(x - 1, y - 1, x + w + 1, y + 4, 0xA0000000);
         g.fill(x, y, x + fill, y + 3, 0xFF000000 | wings.style.stamina);
+        if (data.icarusHeat > 0) {
+            int heat = (int) (w * Math.min(1f, data.icarusHeat / 100f));
+            g.fill(x, y + 4, x + heat, y + 5, 0xFFFF5020);
+        }
     }
 }

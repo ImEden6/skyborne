@@ -1,6 +1,8 @@
 {
   "itemGroup.skyborne": "Skyborne",
   "curios.identifier.back": "Back",
+  "skyborne.tooltip.heat": "Overheating",
+  "skyborne.message.icarus": "Your wings are overheating!",
   "subtitles.skyborne.aether_flap": "Aether Wings flap",
   "subtitles.skyborne.aether_burst": "Aether Wings burst",
   "subtitles.skyborne.aether_deploy": "Aether Wings deploy",
