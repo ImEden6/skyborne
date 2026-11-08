@@ -22,14 +22,17 @@ public class WingCurioRenderer implements ICurioRenderer {
         LivingEntity entity = ctx.entity();
 
         pose.pushPose();
+        WingTrails.Flyer flyer = WingTrails.capture(entity, pose, partialTicks);
         WingRenderer main = WingRenderer.of(wings.style);
-        draw(main, entity, stack, humanoid, pose, light);
+        draw(main, entity, stack, humanoid, pose, light, flyer);
         pose.popPose();
     }
 
     private static void draw(WingRenderer r, LivingEntity entity, ItemStack stack, HumanoidModel<?> humanoid, PoseStack pose,
-                             int light) {
+                             int light, WingTrails.Flyer flyer) {
         r.prepForRender(entity, stack, EquipmentSlot.CHEST, humanoid);
+        r.flyer = flyer;
         r.renderToBuffer(pose, null, light, OverlayTexture.NO_OVERLAY, -1);
+        r.flyer = null;
     }
 }

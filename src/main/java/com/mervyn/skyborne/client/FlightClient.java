@@ -54,6 +54,7 @@ public class FlightClient {
         }
         lastYaw = player.getYRot();
         jumpWasDown = jump;
+        WingTrails.tick(mc);
     }
 
     private static void fly(LocalPlayer player, WingStyle style, boolean pressed, boolean held) {

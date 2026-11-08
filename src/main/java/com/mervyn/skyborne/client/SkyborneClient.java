@@ -19,6 +19,7 @@ public class SkyborneClient {
         bus.addListener(this::setup);
         bus.addListener(this::colors);
         bus.addListener(this::gui);
+        bus.addListener(WingParticle::register);
     }
 
     private void setup(FMLClientSetupEvent event) {

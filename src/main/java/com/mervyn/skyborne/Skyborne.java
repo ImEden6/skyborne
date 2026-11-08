@@ -1,6 +1,8 @@
 package com.mervyn.skyborne;
 
 import com.mojang.logging.LogUtils;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -31,9 +33,11 @@ public class Skyborne {
     static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
     static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, MODID);
+    static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MODID);
 
     public static final Map<WingStyle, DeferredItem<WingsItem>> WINGS = new EnumMap<>(WingStyle.class);
     private static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> SOUND_MAP = new HashMap<>();
+    private static final Map<String, DeferredHolder<ParticleType<?>, SimpleParticleType>> PARTICLE_MAP = new HashMap<>();
 
     static {
         for (WingStyle style : WingStyle.values()) {
@@ -41,6 +45,10 @@ public class Skyborne {
             for (String kind : new String[]{"flap", "burst", "deploy", "hum", "wind", "hover"}) {
                 String name = style.key + "_" + kind;
                 SOUND_MAP.put(name, SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(id(name))));
+            }
+            for (String kind : new String[]{"trail", "spark"}) {
+                String name = style.key + "_" + kind;
+                PARTICLE_MAP.put(name, PARTICLES.register(name, () -> new SimpleParticleType(false)));
             }
         }
     }
@@ -59,6 +67,7 @@ public class Skyborne {
         TABS.register(bus);
         ATTACHMENTS.register(bus);
         SOUNDS.register(bus);
+        PARTICLES.register(bus);
         bus.addListener(this::payloads);
     }
 
@@ -73,5 +82,9 @@ public class Skyborne {
 
     public static SoundEvent sound(WingStyle style, String kind) {
         return SOUND_MAP.get(style.key + "_" + kind).get();
+    }
+
+    public static SimpleParticleType particle(WingStyle style, String kind) {
+        return PARTICLE_MAP.get(style.key + "_" + kind).get();
     }
 }

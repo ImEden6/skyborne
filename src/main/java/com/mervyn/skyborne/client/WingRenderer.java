@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
@@ -24,6 +25,7 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
 
     final WingStyle style;
     final ResourceLocation full, glow;
+    WingTrails.Flyer flyer;
 
     public static WingRenderer of(WingStyle style) {
         return BY_STYLE.computeIfAbsent(style, WingRenderer::new);
@@ -57,6 +59,13 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
     @Override
     public Color getRenderColor(WingsItem item, float partialTick, int light) {
         return Color.WHITE;
+    }
+
+    @Override
+    public void applyRenderLayersForBone(PoseStack pose, WingsItem item, GeoBone bone, RenderType type, MultiBufferSource buffers,
+                                         VertexConsumer buffer, float partialTick, int light, int overlay) {
+        if (flyer != null && !bone.isHidden()) flyer.mark(style, bone.getName(), pose.last().pose());
+        super.applyRenderLayersForBone(pose, item, bone, type, buffers, buffer, partialTick, light, overlay);
     }
 
     private static class Model extends GeoModel<WingsItem> {
