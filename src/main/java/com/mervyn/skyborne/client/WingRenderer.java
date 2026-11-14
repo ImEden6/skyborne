@@ -107,7 +107,8 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
         public void render(PoseStack pose, WingsItem item, BakedGeoModel model, RenderType type, MultiBufferSource buffers,
                            VertexConsumer buffer, float partialTick, int light, int overlay) {
             if (!SkyborneConfig.GLOW.get()) return;
-            RenderType glowType = RenderType.entityTranslucentEmissive(owner.glow);
+            boolean additive = SkyborneConfig.IRIS_ADDITIVE.get() && IrisCompat.shadersOn();
+            RenderType glowType = additive ? RenderType.eyes(owner.glow) : RenderType.entityTranslucentEmissive(owner.glow);
             int alpha = Mth.clamp((int) (SkyborneConfig.GLOW_INTENSITY.get() * 200), 0, 255);
             owner.reRender(model, pose, buffers, item, glowType, buffers.getBuffer(glowType), partialTick,
                     0xF000F0, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(alpha, 0xFFFFFF));

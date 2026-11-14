@@ -45,6 +45,8 @@ public class WingParticle extends TextureSheetParticle {
         SPARK.put(WingStyle.CYBER, new Look(0.08f, 1f, 12, 0f, 0.72f, 0f, 0f, 0.35f, 0f, 1f, 0.05f, 15, 0, 0));
     }
 
+    static final int SHADER_GLOW = 13;
+
     record Look(float size, float end, int life, float gravity, float drag, float sway, float spin, float kick, float pull,
                 float alpha, float fade, int glow, int frames, int lateStart) {
     }
@@ -57,6 +59,7 @@ public class WingParticle extends TextureSheetParticle {
     private final double homeX, homeY, homeZ;
     private final float phase, spin;
     private final int firstFrame, glow;
+    private final boolean shaders = IrisCompat.shadersOn();
 
     WingParticle(Look look, SpriteSet sprites, ClientLevel level, double x, double y, double z, double xd, double yd, double zd) {
         super(level, x, y, z);
@@ -72,7 +75,7 @@ public class WingParticle extends TextureSheetParticle {
         friction = look.drag;
         hasPhysics = look.gravity > 0;
         alpha = look.alpha;
-        glow = look.glow;
+        glow = shaders ? Math.min(look.glow, SHADER_GLOW) : look.glow;
         phase = random.nextFloat() * Mth.TWO_PI;
         spin = random.nextBoolean() ? look.spin : -look.spin;
         if (look.spin > 0) roll = oRoll = phase;
@@ -114,7 +117,7 @@ public class WingParticle extends TextureSheetParticle {
     @Override
     protected int getLightColor(float partialTick) {
         int light = super.getLightColor(partialTick);
-        return LightTexture.pack(Math.max(LightTexture.block(light), glow), Math.max(LightTexture.sky(light), glow));
+        return LightTexture.pack(Math.max(LightTexture.block(light), glow), shaders ? LightTexture.sky(light) : Math.max(LightTexture.sky(light), glow));
     }
 
     @Override

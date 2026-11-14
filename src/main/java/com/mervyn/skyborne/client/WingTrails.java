@@ -148,7 +148,7 @@ public class WingTrails {
     }
 
     static Flyer capture(LivingEntity entity, PoseStack pose, float partialTick) {
-        if (!inWorld || !(entity instanceof AbstractClientPlayer p) || !p.isFallFlying()) return null;
+        if (!inWorld || !(entity instanceof AbstractClientPlayer p) || !p.isFallFlying() || IrisCompat.shadowPass()) return null;
         // vanilla's glide slip angle takes acos of values just over 1, which turns the whole pose into NaN for a frame
         if (!pose.last().pose().isFinite()) return null;
         Flyer f = FLYERS.computeIfAbsent(p, k -> new Flyer());

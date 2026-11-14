@@ -10,6 +10,7 @@
   "skyborne.config.trailDensity": "Trail density",
   "skyborne.config.enableEmissiveGlow": "Emissive glow",
   "skyborne.config.glowIntensity": "Glow intensity",
+  "skyborne.config.irisAdditiveEmissive": "Additive glow under shaders",
   "skyborne.personality.mood": "The wings feel %s",
   "skyborne.personality.restless": "restless",
   "skyborne.personality.content": "content",

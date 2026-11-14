@@ -11,6 +11,7 @@ public class SkyborneConfig {
     public static final ModConfigSpec.DoubleValue TRAIL_DENSITY = B.defineInRange("trailDensity", 1.0, 0.0, 4.0);
     public static final ModConfigSpec.BooleanValue GLOW = B.define("enableEmissiveGlow", true);
     public static final ModConfigSpec.DoubleValue GLOW_INTENSITY = B.defineInRange("glowIntensity", 1.0, 0.0, 2.0);
+    public static final ModConfigSpec.BooleanValue IRIS_ADDITIVE = B.define("irisAdditiveEmissive", true);
 
     public static final ModConfigSpec SPEC = B.build();
 }

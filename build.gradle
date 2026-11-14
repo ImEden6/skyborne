@@ -29,6 +29,15 @@ repositories {
         name = 'Illusive Soulworks'
         url = 'https://maven.theillusivec4.top/'
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter { includeGroup 'maven.modrinth' }
+    }
 }
 
 base {
@@ -90,6 +99,11 @@ dependencies {
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
     implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     implementation "com.illusivesoulworks.caelus:caelus-neoforge:${caelus_version}"
+
+    if (!project.hasProperty('no_iris')) {
+        runtimeOnly "maven.modrinth:sodium:${sodium_version}"
+        runtimeOnly "maven.modrinth:iris:${iris_version}"
+    }
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
