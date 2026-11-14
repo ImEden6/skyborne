@@ -2,6 +2,7 @@ package com.mervyn.skyborne;
 
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
+import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -15,6 +16,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -77,8 +79,14 @@ public class Skyborne {
         ATTACHMENTS.register(bus);
         SOUNDS.register(bus);
         PARTICLES.register(bus);
+        bus.addListener(this::setup);
         bus.addListener(this::payloads);
         container.registerConfig(ModConfig.Type.CLIENT, SkyborneConfig.SPEC);
+    }
+
+    private void setup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> WINGS.values().forEach(w ->
+                CauldronInteraction.WATER.map().put(w.get(), CauldronInteraction.DYED_ITEM)));
     }
 
     private void payloads(RegisterPayloadHandlersEvent event) {

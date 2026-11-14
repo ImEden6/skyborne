@@ -12,6 +12,9 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.DyedItemColor;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.GeoModel;
@@ -26,7 +29,7 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
     private static final Map<WingStyle, WingRenderer> BY_STYLE = new EnumMap<>(WingStyle.class);
 
     final WingStyle style;
-    final ResourceLocation full, glow;
+    final ResourceLocation full, frame, dyeable, glow;
     WingTrails.Flyer flyer;
 
     public static WingRenderer of(WingStyle style) {
@@ -38,8 +41,28 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
         this.style = style;
         String base = "textures/armor/" + style.itemId();
         full = Skyborne.id(base + ".png");
+        frame = Skyborne.id(base + "_frame.png");
+        dyeable = Skyborne.id(base + "_dyeable.png");
         glow = Skyborne.id(base + "_glowmask.png");
+        addRenderLayer(new DyeLayer(this));
         addRenderLayer(new GlowLayer(this));
+    }
+
+    public static int dyeColor(ItemStack stack, int fallback) {
+        if (stack.getHoverName().getString().equals("jeb_")) {
+            long t = System.currentTimeMillis() / 50;
+            int n = DyeColor.values().length;
+            int a = (int) (t / 25 % n), b = (a + 1) % n;
+            float f = (t % 25) / 25f;
+            int ca = DyeColor.byId(a).getTextureDiffuseColor(), cb = DyeColor.byId(b).getTextureDiffuseColor();
+            return FastColor.ARGB32.lerp(f, ca, cb);
+        }
+        return DyedItemColor.getOrDefault(stack, fallback);
+    }
+
+    static boolean dyed(ItemStack stack) {
+        return stack != null && (stack.has(net.minecraft.core.component.DataComponents.DYED_COLOR)
+                || stack.getHoverName().getString().equals("jeb_"));
     }
 
     // GeckoLib's own id overflows from entity id 512 up, so everyone in the same wings would share one animation
@@ -50,7 +73,7 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
 
     @Override
     public ResourceLocation getTextureLocation(WingsItem item) {
-        return full;
+        return dyed(getCurrentStack()) ? frame : full;
     }
 
     @Override
@@ -92,6 +115,25 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
         @Override
         public ResourceLocation getAnimationResource(WingsItem item) {
             return anim;
+        }
+    }
+
+    private static class DyeLayer extends GeoRenderLayer<WingsItem> {
+        private final WingRenderer owner;
+
+        DyeLayer(WingRenderer owner) {
+            super(owner);
+            this.owner = owner;
+        }
+
+        @Override
+        public void render(PoseStack pose, WingsItem item, BakedGeoModel model, RenderType type, MultiBufferSource buffers,
+                           VertexConsumer buffer, float partialTick, int light, int overlay) {
+            ItemStack stack = owner.getCurrentStack();
+            if (!dyed(stack)) return;
+            RenderType dyeType = owner.getRenderType(item, owner.dyeable, buffers, partialTick);
+            int color = FastColor.ARGB32.opaque(dyeColor(stack, owner.style.tint));
+            owner.reRender(model, pose, buffers, item, dyeType, buffers.getBuffer(dyeType), partialTick, light, overlay, color);
         }
     }
 

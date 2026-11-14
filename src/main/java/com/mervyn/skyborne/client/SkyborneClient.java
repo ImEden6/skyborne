@@ -31,7 +31,7 @@ public class SkyborneClient {
 
     private void colors(RegisterColorHandlersEvent.Item event) {
         Skyborne.WINGS.values().forEach(w -> event.register((stack, layer) -> layer == 0
-                ? FastColor.ARGB32.opaque(((WingsItem) stack.getItem()).style.tint)
+                ? FastColor.ARGB32.opaque(WingRenderer.dyeColor(stack, ((WingsItem) stack.getItem()).style.tint))
                 : -1, w.get()));
     }
 
