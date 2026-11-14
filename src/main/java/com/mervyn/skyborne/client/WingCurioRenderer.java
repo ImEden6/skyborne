@@ -22,6 +22,7 @@ public class WingCurioRenderer implements ICurioRenderer {
         LivingEntity entity = ctx.entity();
 
         pose.pushPose();
+        pose.scale(wings.span() / wings.style.wingspan, 1f, 1f);
         WingTrails.Flyer flyer = WingTrails.capture(entity, pose, partialTicks);
         WingRenderer main = WingRenderer.of(wings.style);
         draw(main, entity, stack, humanoid, pose, light, flyer);

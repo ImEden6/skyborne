@@ -69,6 +69,11 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
         return stack.getDamageValue() < stack.getMaxDamage() - 1;
     }
 
+    public float span() {
+        double override = SkyborneConfig.WINGSPAN.get();
+        return override > 0 ? (float) override : style.wingspan;
+    }
+
     @Override
     public boolean isValidRepairItem(ItemStack stack, ItemStack repair) {
         return repair.is(style.repair.get());
@@ -130,7 +135,7 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("skyborne.tooltip.wingspan", String.format("%.1f", style.wingspan)).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("skyborne.tooltip.wingspan", String.format("%.1f", span())).withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable("skyborne.tooltip.repair", style.repair.get().getDescription()).withStyle(ChatFormatting.DARK_GRAY));
         int bond = stack.getOrDefault(Skyborne.BOND, 0);
         String mood = bond > 600 ? "content" : bond > 150 ? "restless" : "weary";

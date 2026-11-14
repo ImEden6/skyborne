@@ -1,6 +1,7 @@
 package com.mervyn.skyborne.client;
 
 import com.mervyn.skyborne.Skyborne;
+import com.mervyn.skyborne.SkyborneConfig;
 import com.mervyn.skyborne.WingStyle;
 import com.mervyn.skyborne.WingsItem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -129,7 +130,7 @@ public class WingTrails {
                 body.rotateY((float) (Math.signum(v.x * look.z - v.z * look.x) * slip));
             }
             float scale = 0.9375f * p.getScale();
-            body.scale(scale, scale, scale);
+            body.scale(scale * wings.span() / wings.style.wingspan, scale, scale);
             offsets.clear();
             for (Spot s : SPOTS.get(wings.style)) {
                 if (s.bone.contains("left")) offsets.put(s, new Vec3(body.transformPosition(s.soar, new Vector3f())));
@@ -159,12 +160,12 @@ public class WingTrails {
 
     static void tick(Minecraft mc) {
         ticks++;
-        double density = switch (mc.options.particles().get()) {
+        double density = SkyborneConfig.TRAIL_DENSITY.get() * switch (mc.options.particles().get()) {
             case ALL -> 1.0;
             case DECREASED -> 0.5;
             case MINIMAL -> 0.0;
         };
-        if (density == 0) return;
+        if (!SkyborneConfig.TRAILS.get() || density == 0) return;
         Vec3 camera = mc.gameRenderer.getMainCamera().getPosition();
         for (AbstractClientPlayer p : mc.level.players()) {
             if (!p.isFallFlying() || camera.distanceToSqr(p.position()) > RANGE * RANGE) continue;

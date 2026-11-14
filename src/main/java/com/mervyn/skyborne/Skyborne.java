@@ -14,6 +14,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -77,6 +78,7 @@ public class Skyborne {
         SOUNDS.register(bus);
         PARTICLES.register(bus);
         bus.addListener(this::payloads);
+        container.registerConfig(ModConfig.Type.CLIENT, SkyborneConfig.SPEC);
     }
 
     private void payloads(RegisterPayloadHandlersEvent event) {

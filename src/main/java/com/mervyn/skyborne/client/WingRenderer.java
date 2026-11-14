@@ -1,6 +1,7 @@
 package com.mervyn.skyborne.client;
 
 import com.mervyn.skyborne.Skyborne;
+import com.mervyn.skyborne.SkyborneConfig;
 import com.mervyn.skyborne.WingStyle;
 import com.mervyn.skyborne.WingsItem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -10,6 +11,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
+import net.minecraft.util.Mth;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.GeoModel;
@@ -104,9 +106,11 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
         @Override
         public void render(PoseStack pose, WingsItem item, BakedGeoModel model, RenderType type, MultiBufferSource buffers,
                            VertexConsumer buffer, float partialTick, int light, int overlay) {
+            if (!SkyborneConfig.GLOW.get()) return;
             RenderType glowType = RenderType.entityTranslucentEmissive(owner.glow);
+            int alpha = Mth.clamp((int) (SkyborneConfig.GLOW_INTENSITY.get() * 200), 0, 255);
             owner.reRender(model, pose, buffers, item, glowType, buffers.getBuffer(glowType), partialTick,
-                    0xF000F0, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(200, 0xFFFFFF));
+                    0xF000F0, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(alpha, 0xFFFFFF));
         }
     }
 }
