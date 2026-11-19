@@ -66,6 +66,8 @@ public class Skyborne {
     public static final Supplier<DataComponentType<WingCustomization>> CUSTOMIZATION = COMPONENTS.register("customization",
             () -> DataComponentType.<WingCustomization>builder().persistent(WingCustomization.CODEC)
                     .networkSynchronized(WingCustomization.STREAM_CODEC).build());
+    public static final Supplier<DataComponentType<Boolean>> STAND_SPREAD = COMPONENTS.register("stand_spread",
+            () -> DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
     public static final Supplier<DataComponentType<Integer>> BOND = COMPONENTS.register("bond",
             () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 

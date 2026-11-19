@@ -2,18 +2,22 @@ package com.mervyn.skyborne.client;
 
 import com.mervyn.skyborne.Skyborne;
 import com.mervyn.skyborne.WingsItem;
+import net.minecraft.client.renderer.entity.ArmorStandRenderer;
 import net.minecraft.util.FastColor;
+import net.minecraft.world.entity.EntityType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
+import top.theillusivec4.curios.client.render.CuriosLayer;
 
 @Mod(value = Skyborne.MODID, dist = Dist.CLIENT)
 public class SkyborneClient {
@@ -22,6 +26,7 @@ public class SkyborneClient {
         bus.addListener(this::setup);
         bus.addListener(this::colors);
         bus.addListener(this::gui);
+        bus.addListener(this::layers);
         bus.addListener(WingParticle::register);
     }
 
@@ -37,5 +42,10 @@ public class SkyborneClient {
 
     private void gui(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.HOTBAR, Skyborne.id("stamina"), FlightClient::hud);
+    }
+
+    private void layers(EntityRenderersEvent.AddLayers event) {
+        ArmorStandRenderer stand = event.getRenderer(EntityType.ARMOR_STAND);
+        if (stand != null) stand.addLayer(new CuriosLayer<>(stand));
     }
 }

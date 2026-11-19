@@ -12,6 +12,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -159,6 +160,10 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
     private PlayState pose(AnimationState<WingsItem> state) {
         Entity entity = state.getData(DataTickets.ENTITY);
         ItemStack stack = state.getData(DataTickets.ITEMSTACK);
+        if (entity instanceof ArmorStand) {
+            boolean spread = stack != null && stack.getOrDefault(Skyborne.STAND_SPREAD, false);
+            return state.setAndContinue(spread ? SOAR : FOLDED);
+        }
         if (!(entity instanceof LivingEntity living) || !living.isFallFlying()) {
             return state.setAndContinue(FOLDED);
         }

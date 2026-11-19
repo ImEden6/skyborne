@@ -1,6 +1,7 @@
 {
   "entities": [
-    "minecraft:player"
+    "minecraft:player",
+    "minecraft:armor_stand"
   ],
   "slots": [
     "back"
