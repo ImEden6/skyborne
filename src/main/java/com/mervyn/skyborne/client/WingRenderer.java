@@ -28,6 +28,7 @@ import java.util.Map;
 
 public class WingRenderer extends GeoArmorRenderer<WingsItem> {
     private static final Map<WingStyle, WingRenderer> BY_STYLE = new EnumMap<>(WingStyle.class);
+    private static final float EMBER = 0.45f;
     private static final String[] LEFT = {"wing_left_root"};
     private static final String[] RIGHT = {"wing_right_root"};
 
@@ -49,7 +50,8 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
         dyeable = Skyborne.id(base + "_dyeable.png");
         glow = Skyborne.id(base + "_glowmask.png");
         addRenderLayer(new DyeLayer(this));
-        addRenderLayer(new GlowLayer(this));
+        if (style == WingStyle.PHOENIX) addRenderLayer(new EmberLayer(this, Skyborne.id(base + "_ember.png")));
+        addRenderLayer(new GlowLayer(this, glow));
     }
 
     public static int dyeColor(ItemStack stack, int fallback) {
@@ -149,11 +151,17 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
     }
 
     private static class GlowLayer extends GeoRenderLayer<WingsItem> {
-        private final WingRenderer owner;
+        final WingRenderer owner;
+        private final ResourceLocation texture;
 
-        GlowLayer(WingRenderer owner) {
+        GlowLayer(WingRenderer owner, ResourceLocation texture) {
             super(owner);
             this.owner = owner;
+            this.texture = texture;
+        }
+
+        int color(boolean additive) {
+            return FastColor.ARGB32.color(Mth.clamp((int) (SkyborneConfig.GLOW_INTENSITY.get() * 200), 0, 255), 0xFFFFFF);
         }
 
         @Override
@@ -161,10 +169,23 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
                            VertexConsumer buffer, float partialTick, int light, int overlay) {
             if (!SkyborneConfig.GLOW.get()) return;
             boolean additive = SkyborneConfig.IRIS_ADDITIVE.get() && IrisCompat.shadersOn();
-            RenderType glowType = additive ? RenderType.eyes(owner.glow) : RenderType.entityTranslucentEmissive(owner.glow);
-            int alpha = Mth.clamp((int) (SkyborneConfig.GLOW_INTENSITY.get() * 200), 0, 255);
+            RenderType glowType = additive ? RenderType.eyes(texture) : RenderType.entityTranslucentEmissive(texture);
             owner.reRender(model, pose, buffers, item, glowType, buffers.getBuffer(glowType), partialTick,
-                    0xF000F0, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(alpha, 0xFFFFFF));
+                    0xF000F0, OverlayTexture.NO_OVERLAY, color(additive));
+        }
+    }
+
+    private static class EmberLayer extends GlowLayer {
+        EmberLayer(WingRenderer owner, ResourceLocation texture) {
+            super(owner, texture);
+        }
+
+        @Override
+        int color(boolean additive) {
+            int color = dyeColor(owner.getCurrentStack(), 0xE85C18);
+            int strength = Mth.clamp((int) (SkyborneConfig.GLOW_INTENSITY.get() * EMBER * 255), 0, 255);
+            return additive ? FastColor.ARGB32.multiply(FastColor.ARGB32.opaque(color), FastColor.ARGB32.color(255, strength, strength, strength))
+                    : FastColor.ARGB32.color(strength, color);
         }
     }
 }
