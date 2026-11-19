@@ -4,6 +4,7 @@
   "skyborne.tooltip.wingspan": "Wingspan: %s blocks",
   "skyborne.tooltip.repair": "Repair with %s",
   "skyborne.tooltip.broken": "Too worn to fly",
+  "skyborne.tooltip.custom.one_winged": "One-winged",
   "skyborne.tooltip.custom.chimera": "Chimera: %s + %s",
   "skyborne.tooltip.heat": "Overheating",
   "skyborne.config.wingspanBlocks": "Wingspan override",

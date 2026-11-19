@@ -138,6 +138,9 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
         lines.add(Component.translatable("skyborne.tooltip.wingspan", String.format("%.1f", span())).withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable("skyborne.tooltip.repair", style.repair.get().getDescription()).withStyle(ChatFormatting.DARK_GRAY));
         WingCustomization custom = stack.getOrDefault(Skyborne.CUSTOMIZATION, WingCustomization.NONE);
+        if (custom.oneWinged()) {
+            lines.add(Component.translatable("skyborne.tooltip.custom.one_winged").withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
         custom.chimeraStyle().ifPresent(other -> lines.add(Component.translatable("skyborne.tooltip.custom.chimera",
                 Component.translatable("item.skyborne." + style.itemId()),
                 Component.translatable("item.skyborne." + other.itemId())).withStyle(ChatFormatting.LIGHT_PURPLE)));

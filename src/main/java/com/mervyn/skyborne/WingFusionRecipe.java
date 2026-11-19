@@ -1,7 +1,9 @@
 package com.mervyn.skyborne;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
@@ -23,19 +25,47 @@ public class WingFusionRecipe extends CustomRecipe {
         return out;
     }
 
+    private static int shears(CraftingInput input) {
+        int n = 0;
+        for (ItemStack s : input.items()) if (s.is(Items.SHEARS)) n++;
+        return n;
+    }
+
     @Override
     public boolean matches(CraftingInput input, Level level) {
         List<ItemStack> wings = wings(input);
-        return wings.size() == 2 && input.ingredientCount() == 2 && wings.get(0).getItem() != wings.get(1).getItem();
+        int shears = shears(input);
+        if (wings.size() + shears != input.ingredientCount()) return false;
+        if (wings.size() == 1 && shears == 1) return true;
+        return wings.size() == 2 && shears == 0 && wings.get(0).getItem() != wings.get(1).getItem();
     }
 
     @Override
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         List<ItemStack> wings = wings(input);
         ItemStack out = wings.getFirst().copyWithCount(1);
-        WingStyle other = ((WingsItem) wings.get(1).getItem()).style;
-        out.set(Skyborne.CUSTOMIZATION, new WingCustomization(Optional.of(other.key)));
+        WingCustomization old = out.getOrDefault(Skyborne.CUSTOMIZATION, WingCustomization.NONE);
+        if (wings.size() == 1) {
+            out.set(Skyborne.CUSTOMIZATION, new WingCustomization(old.chimera(), !old.oneWinged()));
+        } else {
+            WingStyle other = ((WingsItem) wings.get(1).getItem()).style;
+            out.set(Skyborne.CUSTOMIZATION, new WingCustomization(Optional.of(other.key), old.oneWinged()));
+        }
         return out;
+    }
+
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
+        NonNullList<ItemStack> left = NonNullList.withSize(input.size(), ItemStack.EMPTY);
+        for (int i = 0; i < input.size(); i++) {
+            ItemStack s = input.getItem(i);
+            if (s.is(Items.SHEARS) && s.getDamageValue() + 1 < s.getMaxDamage()) {
+                ItemStack worn = s.copy();
+                worn.setDamageValue(s.getDamageValue() + 1);
+                left.set(i, worn);
+            }
+        }
+        return left;
     }
 
     @Override

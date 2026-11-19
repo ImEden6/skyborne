@@ -136,6 +136,7 @@ public class WingTrails {
             for (Spot s : SPOTS.get(wings.style)) {
                 if (s.bone.contains("left")) offsets.put(s, new Vec3(body.transformPosition(s.soar, new Vector3f())));
             }
+            if (custom.oneWinged()) return;
             for (Spot s : SPOTS.get(custom.chimeraStyle().orElse(wings.style))) {
                 if (s.bone.contains("right")) offsets.put(s, new Vec3(body.transformPosition(s.soar, new Vector3f())));
             }

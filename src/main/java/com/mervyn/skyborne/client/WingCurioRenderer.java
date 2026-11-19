@@ -29,16 +29,18 @@ public class WingCurioRenderer implements ICurioRenderer {
         WingTrails.Flyer flyer = WingTrails.capture(entity, pose, partialTicks);
         WingRenderer main = WingRenderer.of(wings.style);
         main.hideLeft = false;
-        main.hideRight = custom.chimera().isPresent();
+        main.hideRight = custom.oneWinged() || custom.chimera().isPresent();
         draw(main, entity, stack, humanoid, pose, light, flyer);
         main.hideRight = false;
-        custom.chimeraStyle().ifPresent(other -> {
-            WingRenderer second = WingRenderer.of(other);
-            second.hideLeft = true;
-            second.hideRight = false;
-            draw(second, entity, stack, humanoid, pose, light, flyer);
-            second.hideLeft = false;
-        });
+        if (!custom.oneWinged()) {
+            custom.chimeraStyle().ifPresent(other -> {
+                WingRenderer second = WingRenderer.of(other);
+                second.hideLeft = true;
+                second.hideRight = false;
+                draw(second, entity, stack, humanoid, pose, light, flyer);
+                second.hideLeft = false;
+            });
+        }
         pose.popPose();
     }
 
