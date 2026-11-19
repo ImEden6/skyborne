@@ -1,5 +1,7 @@
 package com.mervyn.skyborne.client;
 
+import com.mervyn.skyborne.Skyborne;
+import com.mervyn.skyborne.WingCustomization;
 import com.mervyn.skyborne.WingsItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.EntityModel;
@@ -20,12 +22,23 @@ public class WingCurioRenderer implements ICurioRenderer {
             float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (!(stack.getItem() instanceof WingsItem wings) || !(parent.getModel() instanceof HumanoidModel<?> humanoid)) return;
         LivingEntity entity = ctx.entity();
+        WingCustomization custom = stack.getOrDefault(Skyborne.CUSTOMIZATION, WingCustomization.NONE);
 
         pose.pushPose();
         pose.scale(wings.span() / wings.style.wingspan, 1f, 1f);
         WingTrails.Flyer flyer = WingTrails.capture(entity, pose, partialTicks);
         WingRenderer main = WingRenderer.of(wings.style);
+        main.hideLeft = false;
+        main.hideRight = custom.chimera().isPresent();
         draw(main, entity, stack, humanoid, pose, light, flyer);
+        main.hideRight = false;
+        custom.chimeraStyle().ifPresent(other -> {
+            WingRenderer second = WingRenderer.of(other);
+            second.hideLeft = true;
+            second.hideRight = false;
+            draw(second, entity, stack, humanoid, pose, light, flyer);
+            second.hideLeft = false;
+        });
         pose.popPose();
     }
 

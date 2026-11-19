@@ -137,6 +137,10 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("skyborne.tooltip.wingspan", String.format("%.1f", span())).withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable("skyborne.tooltip.repair", style.repair.get().getDescription()).withStyle(ChatFormatting.DARK_GRAY));
+        WingCustomization custom = stack.getOrDefault(Skyborne.CUSTOMIZATION, WingCustomization.NONE);
+        custom.chimeraStyle().ifPresent(other -> lines.add(Component.translatable("skyborne.tooltip.custom.chimera",
+                Component.translatable("item.skyborne." + style.itemId()),
+                Component.translatable("item.skyborne." + other.itemId())).withStyle(ChatFormatting.LIGHT_PURPLE)));
         int bond = stack.getOrDefault(Skyborne.BOND, 0);
         String mood = bond > 600 ? "content" : bond > 150 ? "restless" : "weary";
         lines.add(Component.translatable("skyborne.personality.mood", Component.translatable("skyborne.personality." + mood))

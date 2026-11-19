@@ -12,6 +12,8 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -41,6 +43,7 @@ public class Skyborne {
     static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
     static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, MODID);
     static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MODID);
+    static final DeferredRegister<RecipeSerializer<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_SERIALIZER, MODID);
 
     public static final Map<WingStyle, DeferredItem<WingsItem>> WINGS = new EnumMap<>(WingStyle.class);
     private static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> SOUND_MAP = new HashMap<>();
@@ -60,11 +63,17 @@ public class Skyborne {
         }
     }
 
+    public static final Supplier<DataComponentType<WingCustomization>> CUSTOMIZATION = COMPONENTS.register("customization",
+            () -> DataComponentType.<WingCustomization>builder().persistent(WingCustomization.CODEC)
+                    .networkSynchronized(WingCustomization.STREAM_CODEC).build());
     public static final Supplier<DataComponentType<Integer>> BOND = COMPONENTS.register("bond",
             () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
     public static final Supplier<AttachmentType<FlightData>> FLIGHT = ATTACHMENTS.register("flight",
             () -> AttachmentType.builder(FlightData::new).build());
+
+    public static final Supplier<RecipeSerializer<WingFusionRecipe>> FUSION = RECIPES.register("wing_fusion",
+            () -> new SimpleCraftingRecipeSerializer<>(WingFusionRecipe::new));
 
     static final Supplier<CreativeModeTab> TAB = TABS.register("wings", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.skyborne"))
@@ -79,6 +88,7 @@ public class Skyborne {
         ATTACHMENTS.register(bus);
         SOUNDS.register(bus);
         PARTICLES.register(bus);
+        RECIPES.register(bus);
         bus.addListener(this::setup);
         bus.addListener(this::payloads);
         container.registerConfig(ModConfig.Type.CLIENT, SkyborneConfig.SPEC);

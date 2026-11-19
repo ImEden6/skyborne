@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -27,9 +28,12 @@ import java.util.Map;
 
 public class WingRenderer extends GeoArmorRenderer<WingsItem> {
     private static final Map<WingStyle, WingRenderer> BY_STYLE = new EnumMap<>(WingStyle.class);
+    private static final String[] LEFT = {"wing_left_root"};
+    private static final String[] RIGHT = {"wing_right_root"};
 
     final WingStyle style;
     final ResourceLocation full, frame, dyeable, glow;
+    boolean hideLeft, hideRight;
     WingTrails.Flyer flyer;
 
     public static WingRenderer of(WingStyle style) {
@@ -84,6 +88,13 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
     @Override
     public Color getRenderColor(WingsItem item, float partialTick, int light) {
         return Color.WHITE;
+    }
+
+    @Override
+    protected void applyBoneVisibilityBySlot(EquipmentSlot slot) {
+        super.applyBoneVisibilityBySlot(slot);
+        for (String b : LEFT) model.getBone(b).ifPresent(bone -> bone.setHidden(hideLeft));
+        for (String b : RIGHT) model.getBone(b).ifPresent(bone -> bone.setHidden(hideRight));
     }
 
     @Override

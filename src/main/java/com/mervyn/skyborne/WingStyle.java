@@ -37,4 +37,9 @@ public enum WingStyle {
     public boolean fireproof() {
         return this == DRAGON || this == PHOENIX;
     }
+
+    public static WingStyle byKey(String key) {
+        for (WingStyle s : values()) if (s.key.equals(key)) return s;
+        return AETHER;
+    }
 }

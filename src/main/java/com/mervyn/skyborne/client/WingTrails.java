@@ -2,6 +2,7 @@ package com.mervyn.skyborne.client;
 
 import com.mervyn.skyborne.Skyborne;
 import com.mervyn.skyborne.SkyborneConfig;
+import com.mervyn.skyborne.WingCustomization;
 import com.mervyn.skyborne.WingStyle;
 import com.mervyn.skyborne.WingsItem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -118,7 +119,7 @@ public class WingTrails {
             }
         }
 
-        private void soar(AbstractClientPlayer p, WingsItem wings) {
+        private void soar(AbstractClientPlayer p, WingsItem wings, WingCustomization custom) {
             float opened = Mth.clamp(p.getFallFlyingTicks() * p.getFallFlyingTicks() / 100f, 0f, 1f);
             Matrix4f body = new Matrix4f()
                     .rotateY((180f - p.yBodyRot) * Mth.DEG_TO_RAD)
@@ -135,7 +136,7 @@ public class WingTrails {
             for (Spot s : SPOTS.get(wings.style)) {
                 if (s.bone.contains("left")) offsets.put(s, new Vec3(body.transformPosition(s.soar, new Vector3f())));
             }
-            for (Spot s : SPOTS.get(wings.style)) {
+            for (Spot s : SPOTS.get(custom.chimeraStyle().orElse(wings.style))) {
                 if (s.bone.contains("right")) offsets.put(s, new Vec3(body.transformPosition(s.soar, new Vector3f())));
             }
         }
@@ -176,7 +177,7 @@ public class WingTrails {
 
     private static void trail(Minecraft mc, AbstractClientPlayer p, WingsItem wings, ItemStack stack, double density) {
         Flyer f = FLYERS.computeIfAbsent(p, k -> new Flyer());
-        if (ticks - f.seen > 2) f.soar(p, wings);
+        if (ticks - f.seen > 2) f.soar(p, wings, stack.getOrDefault(Skyborne.CUSTOMIZATION, WingCustomization.NONE));
         Vec3 body = p.position();
         f.before = f.ticked == ticks - 1 ? f.now : Map.of();
         f.ticked = ticks;
