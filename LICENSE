@@ -1,9 +1,19 @@
+Skyborne is released under two licenses.
+
+The code, meaning everything outside src/main/resources/assets/, is under the
+MIT License further down.
+
+The assets are All Rights Reserved. That means everything under
+src/main/resources/assets/ (textures, models, animations, sounds, lang files).
+Don't redistribute or reuse them outside this mod without permission. Resource
+packs that override them are fine.
+
+Third-party files keep their own licenses. Some of the sounds are built from
+CC0 samples, credited in the README.
+
 MIT License
 
-Copyright (c) 2023 NeoForged project
-
-This license applies to the template files as supplied by github.com/NeoForged/MDK
-
+Copyright (c) 2026 Mervyn
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
