@@ -20,6 +20,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
+import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
+import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -171,9 +174,22 @@ public class WingTrails {
         Vec3 camera = mc.gameRenderer.getMainCamera().getPosition();
         for (AbstractClientPlayer p : mc.level.players()) {
             if (!p.isFallFlying() || camera.distanceToSqr(p.position()) > RANGE * RANGE) continue;
-            ItemStack stack = WingsItem.worn(p).orElse(ItemStack.EMPTY);
+            ItemStack stack = drawn(p);
             if (stack.getItem() instanceof WingsItem wings) trail(mc, p, wings, stack, density);
         }
+    }
+
+    private static ItemStack drawn(AbstractClientPlayer p) {
+        ICuriosItemHandler inv = CuriosApi.getCuriosInventory(p).orElse(null);
+        if (inv == null) return ItemStack.EMPTY;
+        for (ICurioStacksHandler slot : inv.getCurios().values()) {
+            for (int i = 0; i < slot.getSlots(); i++) {
+                ItemStack stack = slot.getCosmeticStacks().getStackInSlot(i);
+                if (stack.isEmpty() && slot.getRenders().size() > i && slot.getRenders().get(i)) stack = slot.getStacks().getStackInSlot(i);
+                if (stack.getItem() instanceof WingsItem) return stack;
+            }
+        }
+        return ItemStack.EMPTY;
     }
 
     private static void trail(Minecraft mc, AbstractClientPlayer p, WingsItem wings, ItemStack stack, double density) {

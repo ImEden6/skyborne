@@ -74,7 +74,7 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
     // GeckoLib's own id overflows from entity id 512 up, so everyone in the same wings would share one animation
     @Override
     public long getInstanceId(WingsItem item) {
-        return -1L - getCurrentEntity().getId();
+        return -1L - ((long) getCurrentEntity().getId() * WingStyle.values().length + style.ordinal());
     }
 
     @Override
