@@ -20,6 +20,8 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -93,6 +95,7 @@ public class Skyborne {
         RECIPES.register(bus);
         bus.addListener(this::setup);
         bus.addListener(this::payloads);
+        NeoForge.EVENT_BUS.addListener(this::cloned);
         container.registerConfig(ModConfig.Type.CLIENT, SkyborneConfig.SPEC);
     }
 
@@ -101,8 +104,12 @@ public class Skyborne {
                 CauldronInteraction.WATER.map().put(w.get(), CauldronInteraction.DYED_ITEM)));
     }
 
+    private void cloned(PlayerEvent.Clone event) {
+        if (!event.isWasDeath()) event.getEntity().getData(FLIGHT).carry(event.getOriginal().getData(FLIGHT));
+    }
+
     private void payloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToServer(FlapPayload.TYPE, FlapPayload.CODEC, FlapPayload::handle)
+        event.registrar("2").playToServer(FlapPayload.TYPE, FlapPayload.CODEC, FlapPayload::handle)
                 .playToClient(FlappedPayload.TYPE, FlappedPayload.CODEC, FlappedPayload::handle);
     }
 

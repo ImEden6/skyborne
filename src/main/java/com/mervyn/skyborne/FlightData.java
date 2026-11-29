@@ -23,6 +23,11 @@ public class FlightData {
         flapTicks = FLAP_ANIM;
     }
 
+    public void carry(FlightData from) {
+        stamina = from.stamina;
+        cooldown = from.cooldown;
+    }
+
     public void tick(boolean flying, float regenBonus) {
         if (cooldown > 0) cooldown--;
         if (flapTicks > 0) flapTicks--;

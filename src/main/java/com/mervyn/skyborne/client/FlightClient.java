@@ -9,6 +9,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -16,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
@@ -33,7 +35,7 @@ public class FlightClient {
     private static boolean jumpWasDown, wasFlying, spent;
     private static float roll, prevRoll;
     private static float lastYaw;
-    private static FlightSound wind, hum;
+    private static FlightSound wind, hum, hover;
 
     @SubscribeEvent
     static void tick(ClientTickEvent.Post event) {
@@ -44,7 +46,7 @@ public class FlightClient {
         boolean jump = mc.options.keyJump.isDown();
         prevRoll = roll;
         if (!jump && player.getData(Skyborne.FLIGHT).stamina >= 15) spent = false;
-        boolean flying = stack.getItem() instanceof WingsItem && player.isFallFlying();
+        boolean flying = stack.getItem() instanceof WingsItem && player.isFallFlying() && WingsItem.usable(stack);
         if (flying) {
             WingStyle style = ((WingsItem) stack.getItem()).style;
             fly(player, style, jump && !jumpWasDown && wasFlying, jump);
@@ -94,7 +96,7 @@ public class FlightClient {
         if (pressed && data.canFlap() && !slow) {
             v = v.add(look.scale(0.6)).add(0, 0.35, 0);
             data.flap();
-            PacketDistributor.sendToServer(new FlapPayload());
+            PacketDistributor.sendToServer(new FlapPayload(speed >= MAX_SOAR * 0.6));
         }
 
         if (v.length() > MAX_SOAR) v = v.normalize().scale(MAX_SOAR);
@@ -103,14 +105,26 @@ public class FlightClient {
     }
 
     private static void loopSounds(Minecraft mc, LocalPlayer player, WingStyle style) {
-        if (wind == null || wind.isStopped()) {
-            wind = new FlightSound(player, Skyborne.sound(style, "wind"), false);
-            mc.getSoundManager().play(wind);
+        wind = loop(mc, wind, player, style, "wind");
+        hum = loop(mc, hum, player, style, "hum");
+        if (player.getData(Skyborne.FLIGHT).hoverBlend > 0.01f) hover = loop(mc, hover, player, style, "hover");
+    }
+
+    private static FlightSound loop(Minecraft mc, FlightSound sound, LocalPlayer player, WingStyle style, String kind) {
+        if (mc.options.getSoundSourceVolume(SoundSource.MASTER) <= 0 || mc.options.getSoundSourceVolume(SoundSource.PLAYERS) <= 0) {
+            if (sound != null) mc.getSoundManager().stop(sound);
+            return null;
         }
-        if (hum == null || hum.isStopped()) {
-            hum = new FlightSound(player, Skyborne.sound(style, "hum"), true);
-            mc.getSoundManager().play(hum);
-        }
+        if (sound != null && sound.player == player && !sound.isStopped() && mc.getSoundManager().isActive(sound)) return sound;
+        FlightSound fresh = new FlightSound(player, style, kind);
+        mc.getSoundManager().play(fresh);
+        return fresh;
+    }
+
+    @SubscribeEvent
+    static void clone(ClientPlayerNetworkEvent.Clone event) {
+        if (event.getOldPlayer().isDeadOrDying()) return;
+        event.getNewPlayer().getData(Skyborne.FLIGHT).carry(event.getOldPlayer().getData(Skyborne.FLIGHT));
     }
 
     @SubscribeEvent
@@ -122,7 +136,7 @@ public class FlightClient {
     @SubscribeEvent
     static void fov(ComputeFovModifierEvent event) {
         Player player = event.getPlayer();
-        if (!player.isFallFlying() || WingsItem.worn(player).isEmpty()) return;
+        if (!player.isFallFlying() || WingsItem.worn(player).filter(WingsItem::usable).isEmpty()) return;
         float speed = player.getData(Skyborne.FLIGHT).airspeed;
         event.setNewFovModifier(event.getNewFovModifier() * (1f + Math.min(0.25f, (float) (speed / MAX_SOAR) * 0.25f)));
     }
