@@ -30,7 +30,7 @@ public class FlightClient {
     static final double SWOOP_LIFT = 0.14;
     static final double STEER = 0.12;
 
-    private static boolean jumpWasDown;
+    private static boolean jumpWasDown, wasFlying, spent;
     private static float roll, prevRoll;
     private static float lastYaw;
     private static FlightSound wind, hum;
@@ -43,17 +43,21 @@ public class FlightClient {
         ItemStack stack = WingsItem.worn(player).orElse(ItemStack.EMPTY);
         boolean jump = mc.options.keyJump.isDown();
         prevRoll = roll;
-        if (stack.getItem() instanceof WingsItem wings && player.isFallFlying()) {
-            fly(player, wings.style, jump && !jumpWasDown, jump);
+        if (!jump && player.getData(Skyborne.FLIGHT).stamina >= 15) spent = false;
+        boolean flying = stack.getItem() instanceof WingsItem && player.isFallFlying();
+        if (flying) {
+            WingStyle style = ((WingsItem) stack.getItem()).style;
+            fly(player, style, jump && !jumpWasDown && wasFlying, jump);
             float yawDelta = Mth.wrapDegrees(player.getYRot() - lastYaw);
             roll = Mth.lerp(0.15f, roll, Mth.clamp(yawDelta * 2.2f, -25f, 25f));
-            loopSounds(mc, player, wings.style);
+            loopSounds(mc, player, style);
         } else {
             player.getData(Skyborne.FLIGHT).hoverBlend = 0;
             roll = Mth.lerp(0.2f, roll, 0f);
         }
         lastYaw = player.getYRot();
         jumpWasDown = jump;
+        wasFlying = flying;
         WingTrails.tick(mc);
     }
 
@@ -79,7 +83,8 @@ public class FlightClient {
         }
 
         boolean slow = speed < WingsItem.HOVER_THRESHOLD;
-        boolean hovering = slow && held && data.stamina > 1;
+        if (data.stamina <= 1) spent = true;
+        boolean hovering = slow && held && !spent;
         data.hoverBlend = Mth.lerp(0.2f, data.hoverBlend, hovering ? 1f : 0f);
         if (data.hoverBlend > 0.01f) {
             v = new Vec3(v.x * 0.9, Mth.lerp(data.hoverBlend, v.y, GRAVITY * 0.4), v.z * 0.9);
