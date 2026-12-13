@@ -57,7 +57,7 @@ The more you fly a pair, the faster stamina comes back with it. The mood in the 
 
 It works with Sodium and Iris. Shaders are tested with Complementary Reimagined and Euphoria Patches. Other packs may show the glow a bit differently.
 
-Trails, glow and wingspan can be changed from the mod list's config button, or in `config/skyborne-client.toml`.
+Trails, glow, wingspan and camera tilt can be changed from the mod list's config button, or in `config/skyborne-client.toml`.
 
 ## Building
 

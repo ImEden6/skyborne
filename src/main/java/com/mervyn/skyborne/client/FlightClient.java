@@ -3,6 +3,7 @@ package com.mervyn.skyborne.client;
 import com.mervyn.skyborne.FlapPayload;
 import com.mervyn.skyborne.FlightData;
 import com.mervyn.skyborne.Skyborne;
+import com.mervyn.skyborne.SkyborneConfig;
 import com.mervyn.skyborne.WingStyle;
 import com.mervyn.skyborne.WingsItem;
 import net.minecraft.client.DeltaTracker;
@@ -130,7 +131,7 @@ public class FlightClient {
     @SubscribeEvent
     static void camera(ViewportEvent.ComputeCameraAngles event) {
         float r = Mth.lerp((float) event.getPartialTick(), prevRoll, roll);
-        if (Math.abs(r) > 0.01f) event.setRoll(event.getRoll() + r);
+        if (SkyborneConfig.CAMERA_TILT.get() && Math.abs(r) > 0.01f) event.setRoll(event.getRoll() + r);
     }
 
     @SubscribeEvent
@@ -138,7 +139,8 @@ public class FlightClient {
         Player player = event.getPlayer();
         if (!player.isFallFlying() || WingsItem.worn(player).filter(WingsItem::usable).isEmpty()) return;
         float speed = player.getData(Skyborne.FLIGHT).airspeed;
-        event.setNewFovModifier(event.getNewFovModifier() * (1f + Math.min(0.25f, (float) (speed / MAX_SOAR) * 0.25f)));
+        float scale = Minecraft.getInstance().options.fovEffectScale().get().floatValue();
+        event.setNewFovModifier(event.getNewFovModifier() * (1f + scale * Math.min(0.25f, (float) (speed / MAX_SOAR) * 0.25f)));
     }
 
     static void hud(GuiGraphics g, DeltaTracker delta) {
