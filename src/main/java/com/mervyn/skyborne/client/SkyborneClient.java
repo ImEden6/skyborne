@@ -41,7 +41,7 @@ public class SkyborneClient {
     }
 
     private void gui(RegisterGuiLayersEvent event) {
-        event.registerAbove(VanillaGuiLayers.HOTBAR, Skyborne.id("stamina"), FlightClient::hud);
+        event.registerAbove(VanillaGuiLayers.AIR_LEVEL, Skyborne.id("stamina"), FlightClient::hud);
     }
 
     private void layers(EntityRenderersEvent.AddLayers event) {

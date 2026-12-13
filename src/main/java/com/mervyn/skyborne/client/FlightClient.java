@@ -6,10 +6,12 @@ import com.mervyn.skyborne.Skyborne;
 import com.mervyn.skyborne.SkyborneConfig;
 import com.mervyn.skyborne.WingStyle;
 import com.mervyn.skyborne.WingsItem;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -32,6 +34,13 @@ public class FlightClient {
     static final double DIVE_EFF = 0.088;
     static final double SWOOP_LIFT = 0.14;
     static final double STEER = 0.12;
+
+    private static final ResourceLocation STAMINA_EMPTY = Skyborne.id("hud/stamina_empty");
+    private static final ResourceLocation STAMINA_HALF = Skyborne.id("hud/stamina_half");
+    private static final ResourceLocation STAMINA_FULL = Skyborne.id("hud/stamina_full");
+    private static final ResourceLocation HEAT_EMPTY = Skyborne.id("hud/heat_empty");
+    private static final ResourceLocation HEAT_HALF = Skyborne.id("hud/heat_half");
+    private static final ResourceLocation HEAT_FULL = Skyborne.id("hud/heat_full");
 
     private static boolean jumpWasDown, wasFlying, spent;
     private static float roll, prevRoll;
@@ -146,18 +155,24 @@ public class FlightClient {
     static void hud(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.options.hideGui) return;
+        if (player == null || mc.options.hideGui || player.isSpectator()) return;
         ItemStack stack = WingsItem.worn(player).orElse(ItemStack.EMPTY);
         if (!(stack.getItem() instanceof WingsItem wings)) return;
         FlightData data = player.getData(Skyborne.FLIGHT);
-        if (!player.isFallFlying() && data.stamina >= FlightData.MAX_STAMINA) return;
-        int w = 81, x = g.guiWidth() / 2 + 10, y = g.guiHeight() - 49;
-        int fill = (int) (w * data.stamina / FlightData.MAX_STAMINA);
-        g.fill(x - 1, y - 1, x + w + 1, y + 4, 0xA0000000);
-        g.fill(x, y, x + fill, y + 3, 0xFF000000 | wings.style.stamina);
-        if (data.icarusHeat > 0) {
-            int heat = (int) (w * Math.min(1f, data.icarusHeat / 100f));
-            g.fill(x, y + 4, x + heat, y + 5, 0xFFFF5020);
-        }
+        if (!player.isFallFlying() && data.stamina >= FlightData.MAX_STAMINA && data.icarusHeat <= 0) return;
+        RenderSystem.enableBlend();
+        iconRow(g, mc, STAMINA_EMPTY, STAMINA_HALF, STAMINA_FULL, data.stamina / FlightData.MAX_STAMINA, wings.style.stamina);
+        if (data.icarusHeat > 0) iconRow(g, mc, HEAT_EMPTY, HEAT_HALF, HEAT_FULL, data.icarusHeat / 100f, 0xFFFFFF);
+        RenderSystem.disableBlend();
+    }
+
+    private static void iconRow(GuiGraphics g, Minecraft mc, ResourceLocation empty, ResourceLocation half, ResourceLocation full, float amount, int colour) {
+        int right = g.guiWidth() / 2 + 82, y = g.guiHeight() - mc.gui.rightHeight;
+        mc.gui.rightHeight += 10;
+        int halves = amount > 0 ? Math.max(1, (int) (amount * 20)) : 0;
+        for (int i = 0; i < 10; i++) g.blitSprite(empty, right - i * 8, y, 9, 9);
+        g.setColor((colour >> 16 & 0xFF) / 255f, (colour >> 8 & 0xFF) / 255f, (colour & 0xFF) / 255f, 1f);
+        for (int i = 0; i * 2 < halves; i++) g.blitSprite(i * 2 + 1 < halves ? full : half, right - i * 8, y, 9, 9);
+        g.setColor(1f, 1f, 1f, 1f);
     }
 }

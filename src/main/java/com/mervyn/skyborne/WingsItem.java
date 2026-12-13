@@ -8,6 +8,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -19,6 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.network.PacketDistributor;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
@@ -110,7 +112,13 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
         FlightData data = player.getData(Skyborne.FLIGHT);
         int bond = stack.getOrDefault(Skyborne.BOND, 0);
         data.tick(player.isFallFlying(), bond / 40000f);
-        if (!(player.level() instanceof ServerLevel level) || !player.isFallFlying()) {
+        if (!(player instanceof ServerPlayer server)) return;
+        if (server.tickCount % 5 == 0 && data.icarusHeat != data.sentHeat) {
+            data.sentHeat = data.icarusHeat;
+            PacketDistributor.sendToPlayer(server, new HeatPayload(data.sentHeat));
+        }
+        ServerLevel level = server.serverLevel();
+        if (!player.isFallFlying()) {
             data.icarusHeat = Math.max(0, data.icarusHeat - 1);
             return;
         }

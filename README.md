@@ -33,7 +33,7 @@ Take off like you would with an elytra, by pressing jump in mid-air.
 - Slow down and hold jump to hover until your stamina runs out.
 - Look down to build speed, then look up to turn it into height.
 
-Stamina is the coloured bar above your hunger. It comes back slowly in the air and much faster on the ground.
+The feathers above your hunger bar are your stamina. It comes back slowly in the air and much faster on the ground. A row of flames shows up above the feathers when your wings are overheating.
 
 Wings lose 1 durability per second of flight, about 7 minutes from new. At 1 durability they won't fly until you repair them, but they never break. They take Unbreaking and Mending.
 
