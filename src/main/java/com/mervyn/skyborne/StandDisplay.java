@@ -21,6 +21,7 @@ public class StandDisplay {
         if (player.isSpectator()) return;
         ItemStack held = event.getItemStack();
         ItemStack worn = WingsItem.worn(stand).orElse(ItemStack.EMPTY);
+        if (locked(stand, worn)) return;
         boolean server = !event.getLevel().isClientSide;
         if (held.getItem() instanceof WingsItem wings) {
             if (server) {
@@ -46,6 +47,11 @@ public class StandDisplay {
         ItemStack back = worn.copy();
         back.remove(Skyborne.STAND_SPREAD);
         player.setItemInHand(hand, back);
+    }
+
+    private static boolean locked(ArmorStand stand, ItemStack worn) {
+        int chest = EquipmentSlot.CHEST.getFilterFlag();
+        return stand.isDisabled(EquipmentSlot.CHEST) || (stand.disabledSlots & 1 << chest + (worn.isEmpty() ? 16 : 8)) != 0;
     }
 
     // same heights ArmorStand.getClickedSlot uses for the chestplate
