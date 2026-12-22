@@ -50,7 +50,7 @@ The more you fly a pair, the faster stamina comes back with it. The mood in the 
 
 ## Requirements
 
-- Minecraft 1.21.1 with NeoForge 21.1.268 or newer
+- Minecraft 1.21.1 with NeoForge 21.1.150 or newer
 - [GeckoLib](https://modrinth.com/mod/geckolib) 4.8 or newer
 - [Curios API](https://modrinth.com/mod/curios) 9.5 or newer
 - [Caelus API](https://modrinth.com/mod/caelus) 7.0 or newer

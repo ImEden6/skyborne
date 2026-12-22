@@ -19,14 +19,15 @@ displayName="${mod_name}" #mandatory
 
 #displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
 
-#logoFile="examplemod.png" #optional
+logoFile="logo.png"
 
 #credits="" #optional
 
 authors="Mervyn"
 
 description='''
-wings
+Eight pairs of wings that sit in the Curios back slot, so your chestplate stays on.
+They glide like an elytra and can also flap and hover, and each pair has its own model, sounds and particles.
 '''
 
 #[[accessTransformers]]
@@ -35,7 +36,7 @@ wings
 [[dependencies.${mod_id}]] #optional
     modId="neoforge" #mandatory
     type="required" #mandatory
-    versionRange="[${neo_version},)" #mandatory
+    versionRange="[21.1.150,)" #mandatory
     ordering="NONE"
     side="BOTH"
 
