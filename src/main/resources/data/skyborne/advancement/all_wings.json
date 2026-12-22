@@ -1,0 +1,97 @@
+{
+  "parent": "skyborne:root",
+  "display": {
+    "icon": {
+      "id": "skyborne:phoenix_wings"
+    },
+    "title": {
+      "translate": "advancements.skyborne.all_wings.title"
+    },
+    "description": {
+      "translate": "advancements.skyborne.all_wings.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "aether": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "skyborne:aether_wings"
+          }
+        ]
+      }
+    },
+    "angelic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "skyborne:angelic_wings"
+          }
+        ]
+      }
+    },
+    "fae": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "skyborne:fae_wings"
+          }
+        ]
+      }
+    },
+    "dragon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "skyborne:dragon_wings"
+          }
+        ]
+      }
+    },
+    "phoenix": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "skyborne:phoenix_wings"
+          }
+        ]
+      }
+    },
+    "void": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "skyborne:void_wings"
+          }
+        ]
+      }
+    },
+    "skeletal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "skyborne:skeletal_wings"
+          }
+        ]
+      }
+    },
+    "cyber": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "skyborne:cyber_wings"
+          }
+        ]
+      }
+    }
+  }
+}
