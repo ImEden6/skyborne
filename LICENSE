@@ -5,7 +5,7 @@ art listed below, is under the MIT License further down.
 
 The assets are All Rights Reserved. That means everything under
 src/main/resources/assets/ (textures, models, animations, sounds, lang files).
-The logo and the pictures in docs/ count as assets too.
+The logo and the README pictures count as assets too.
 
 Don't redistribute or reuse them outside this mod without permission. Resource
 packs that override them are fine.
