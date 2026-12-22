@@ -5,7 +5,7 @@ loaderVersion="${loader_version_range}" #mandatory
 
 license="${mod_license}"
 
-#issueTrackerURL="https://change.me.to.your.issue.tracker.example.invalid/" #optional
+issueTrackerURL="https://github.com/ImEden6/skyborne/issues"
 
 [[mods]] #mandatory
 
@@ -15,13 +15,9 @@ version="${mod_version}" #mandatory
 
 displayName="${mod_name}" #mandatory
 
-#updateJSONURL="https://change.me.example.invalid/updates.json" #optional
-
-#displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
+displayURL="https://github.com/ImEden6/skyborne"
 
 logoFile="logo.png"
-
-#credits="" #optional
 
 authors="Mervyn"
 
@@ -29,9 +25,6 @@ description='''
 Eight pairs of wings that sit in the Curios back slot, so your chestplate stays on.
 They glide like an elytra and can also flap and hover, and each pair has its own model, sounds and particles.
 '''
-
-#[[accessTransformers]]
-#file="META-INF/accesstransformer.cfg"
 
 [[dependencies.${mod_id}]] #optional
     modId="neoforge" #mandatory
@@ -46,9 +39,6 @@ They glide like an elytra and can also flap and hover, and each pair has its own
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
-
-#[features.${mod_id}]
-#openGLVersion="[3.2,)"
 
 [[dependencies.${mod_id}]]
     modId="geckolib"
