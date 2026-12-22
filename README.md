@@ -2,6 +2,8 @@
 
 Eight pairs of wings for Minecraft 1.21.1 on NeoForge. You wear them in the Curios back slot, so your chestplate stays on. They fly like an elytra that can also flap and hover, and each pair has its own model, animations, sounds and particles.
 
+![All eight pairs in flight](docs/wings.png)
+
 ## The wings
 
 All eight share one recipe. `R` is the material in the table, `P` is a phantom membrane and `F` is a feather. The same material repairs them in an anvil.
@@ -34,6 +36,8 @@ Take off like you would with an elytra, by pressing jump in mid-air.
 - Look down to build speed, then look up to turn it into height.
 
 The feathers above your hunger bar are your stamina. It comes back slowly in the air and much faster on the ground. A row of flames shows up above the feathers when your wings are overheating.
+
+![Feathers and flames above the hunger bar](docs/stamina.png)
 
 Wings lose 1 durability per second of flight, about 7 minutes from new. At 1 durability they won't fly until you repair them, but they never break. They take Unbreaking and Mending.
 
