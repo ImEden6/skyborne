@@ -1,0 +1,15 @@
+# Changelog
+
+## 1.0.0 - 2026-12-22
+
+first release
+
+- eight pairs of wings: aether, angelic, cyber, dragon, fae, phoenix, skeletal and void
+- worn in the curios back slot, chestplate stays on
+- glide like an elytra, flap with jump, hover when you're slow
+- feathers above the hunger bar show your stamina, it comes back faster on the ground
+- flames show up above them when you're overheating
+- wings wear down in flight and overheat if you stay too high in daylight
+- dye them, mix two pairs, go one-winged, put them on armour stands
+- recipes unlock once you pick up the material, plus two advancements
+- settings for wingspan, trails, glow and camera tilt
