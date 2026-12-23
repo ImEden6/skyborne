@@ -129,7 +129,7 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
             return;
         }
         int flown = player.getFallFlyingTicks();
-        if (flown % 20 == 0 && stack.getDamageValue() < stack.getMaxDamage() - 1) {
+        if (flown > 0 && flown % 20 == 0 && stack.getDamageValue() < stack.getMaxDamage() - 1) {
             stack.hurtAndBreak(1, level, player, item -> CuriosApi.broadcastCurioBreakEvent(ctx));
         }
         if (flown % 200 == 0 && bond < 1000) {
