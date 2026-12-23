@@ -117,7 +117,9 @@
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
-          {}
+          {
+            "items": "skyborne:barn_wings"
+          }
         ]
       }
     },

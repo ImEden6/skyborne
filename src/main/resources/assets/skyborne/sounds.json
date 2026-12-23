@@ -482,5 +482,83 @@
         "pitch": 0.8
       }
     ]
+  },
+  "barn_flap": {
+    "subtitle": "subtitles.skyborne.barn_flap",
+    "sounds": [
+      {
+        "name": "minecraft:block/wooden_door/close1",
+        "volume": 0.89,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/wooden_door/close2",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/wooden_door/close3",
+        "volume": 1.0,
+        "pitch": 1
+      }
+    ]
+  },
+  "barn_burst": {
+    "subtitle": "subtitles.skyborne.barn_burst",
+    "sounds": [
+      {
+        "name": "minecraft:block/wooden_door/close1",
+        "volume": 1.0,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:block/wooden_door/close2",
+        "volume": 1.0,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:block/wooden_door/close3",
+        "volume": 1.0,
+        "pitch": 0.75
+      }
+    ]
+  },
+  "barn_deploy": {
+    "subtitle": "subtitles.skyborne.barn_deploy",
+    "sounds": [
+      {
+        "name": "minecraft:block/wooden_door/open1",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/wooden_door/open2",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/wooden_door/open1",
+        "volume": 1.0,
+        "pitch": 0.85
+      }
+    ]
+  },
+  "barn_hum": {
+    "subtitle": "subtitles.skyborne.barn_hum",
+    "sounds": [
+      "skyborne:barn_hum"
+    ]
+  },
+  "barn_wind": {
+    "subtitle": "subtitles.skyborne.barn_wind",
+    "sounds": [
+      "skyborne:barn_wind"
+    ]
+  },
+  "barn_hover": {
+    "subtitle": "subtitles.skyborne.barn_hover",
+    "sounds": [
+      "skyborne:barn_hover"
+    ]
   }
 }

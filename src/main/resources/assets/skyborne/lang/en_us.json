@@ -100,5 +100,12 @@
   "subtitles.skyborne.hens_hum": "Hired Hens hum",
   "subtitles.skyborne.hens_wind": "Hired Hens wind",
   "subtitles.skyborne.hens_hover": "Hired Hens hover",
-  "item.skyborne.hens_wings": "Hired Hens"
+  "item.skyborne.hens_wings": "Hired Hens",
+  "subtitles.skyborne.barn_flap": "Barn Doors flap",
+  "subtitles.skyborne.barn_burst": "Barn Doors burst",
+  "subtitles.skyborne.barn_deploy": "Barn Doors deploy",
+  "subtitles.skyborne.barn_hum": "Barn Doors hum",
+  "subtitles.skyborne.barn_wind": "Barn Doors wind",
+  "subtitles.skyborne.barn_hover": "Barn Doors hover",
+  "item.skyborne.barn_wings": "Barn Doors"
 }

@@ -15,7 +15,8 @@ public enum WingStyle {
     SKELETAL("skeletal", 5.6f, true, () -> Items.BONE, 0x9FD8E8, 0x6CA6AC),
     CYBER("cyber", 5.6f, true, () -> Items.QUARTZ, 0x30E0F0, 0x4FB4DC),
     HRMM("hrmm", 5.3f, false, () -> Items.EMERALD, 0x3CD070, 0x8A685F),
-    HENS("hens", 4.5f, false, () -> Items.EGG, 0xF2E2C0, 0x5C8ECC);
+    HENS("hens", 4.5f, false, () -> Items.EGG, 0xF2E2C0, 0x5C8ECC),
+    BARN("barn", 3.4f, false, () -> Items.OAK_DOOR, 0xC8884C, 0xC24636);
 
     public final String key;
     public final float wingspan;
