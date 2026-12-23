@@ -70,7 +70,7 @@ The more you fly a pair, the faster stamina comes back with it. The mood in the 
 
 It works with Sodium and Iris. Shaders are tested with Complementary Reimagined and Euphoria Patches. Other packs may show the glow a bit differently.
 
-You can change trails, glow, wingspan, camera tilt and the wing sound volumes in `config/skyborne-client.toml`, and flight speed, flapping, hovering, stamina, overheating and durability in `config/skyborne-server.toml`. Both are under the mod list's config button. The server's settings apply to everyone on it.
+You can change trails, glow, wingspan, camera tilt and the wing sound volumes in `config/skyborne-client.toml`, and flight speed, flapping, hovering, stamina, overheating and durability in `config/skyborne-server.toml`. Both are under the mod list's config button. The server's settings apply to everyone on it. If you change them while it's running, players need to rejoin to get the new values.
 
 ## Building
 
