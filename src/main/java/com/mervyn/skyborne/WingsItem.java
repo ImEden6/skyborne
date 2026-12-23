@@ -69,12 +69,21 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
     }
 
     public static boolean usable(ItemStack stack) {
-        return stack.getDamageValue() < stack.getMaxDamage() - 1;
+        return !durabilityLoss() || stack.getDamageValue() < stack.getMaxDamage() - 1;
+    }
+
+    private static boolean durabilityLoss() {
+        return !SkyborneConfig.SERVER_SPEC.isLoaded() || SkyborneConfig.DURABILITY_LOSS.get();
     }
 
     public float span() {
         double override = SkyborneConfig.WINGSPAN.get();
         return override > 0 ? (float) override : style.wingspan;
+    }
+
+    @Override
+    public int getMaxDamage(ItemStack stack) {
+        return SkyborneConfig.SERVER_SPEC.isLoaded() ? SkyborneConfig.DURABILITY.get() : SkyborneConfig.DURABILITY.getDefault();
     }
 
     @Override
@@ -129,21 +138,23 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
             return;
         }
         int flown = player.getFallFlyingTicks();
-        if (flown > 0 && flown % 20 == 0 && stack.getDamageValue() < stack.getMaxDamage() - 1) {
+        if (durabilityLoss() && flown > 0 && flown % (SkyborneConfig.WEAR_INTERVAL.get() * 20) == 0 && stack.getDamageValue() < stack.getMaxDamage() - 1) {
             stack.hurtAndBreak(1, level, player, item -> CuriosApi.broadcastCurioBreakEvent(ctx));
         }
         if (flown % 200 == 0 && bond < 1000) {
             stack.set(Skyborne.BOND, bond + 1);
         }
-        boolean sunlit = level.dimension() == Level.OVERWORLD && level.isDay() && player.getY() > 200
+        boolean sunlit = SkyborneConfig.OVERHEATING.get() && level.dimension() == Level.OVERWORLD && level.isDay()
+                && player.getY() > SkyborneConfig.OVERHEAT_HEIGHT.get()
                 && level.canSeeSky(player.blockPosition());
         data.icarusHeat = sunlit ? data.icarusHeat + 0.5f : Math.max(0, data.icarusHeat - 1);
         if (data.icarusHeat >= 100) {
             data.icarusHeat = 60;
             player.displayClientMessage(Component.translatable("skyborne.message.icarus").withStyle(ChatFormatting.GOLD), true);
             if (!style.fireproof()) player.igniteForSeconds(2);
-            if (stack.getDamageValue() < stack.getMaxDamage() - 12) {
-                stack.hurtAndBreak(10, level, player, item -> CuriosApi.broadcastCurioBreakEvent(ctx));
+            int damage = SkyborneConfig.OVERHEAT_DAMAGE.get();
+            if (durabilityLoss() && damage > 0 && stack.getDamageValue() < stack.getMaxDamage() - damage - 2) {
+                stack.hurtAndBreak(damage, level, player, item -> CuriosApi.broadcastCurioBreakEvent(ctx));
             }
         }
     }

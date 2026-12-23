@@ -5,6 +5,9 @@
 - seven joke pairs: hrmm, hired hens, barn doors, stubs, washing day, puffers and work in progress
 - each has its own model, animations, sounds and particles, some of the sounds are vanilla ones like the villager, chicken and door
 - the full collection advancement wants all fifteen now
+- new settings for flight, durability and sound volumes, the flight and durability ones are set by the server
+- putting wings on by right click plays their own sound now instead of the armour one
+- taking off no longer costs a point of durability by itself
 - all wing sounds are about equally loud now, so most of the old eight got a bit quieter
 - void's big flap ends in dark air now instead of bubbles, and one of them no longer drags on for ten seconds
 

@@ -24,12 +24,12 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.event.PlayLevelSoundEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = Skyborne.MODID, value = Dist.CLIENT)
 public class FlightClient {
     static final double MIN_GLIDE = 0.28;
-    static final double MAX_SOAR = 2.65;
     static final double GRAVITY = 0.055;
     static final double DIVE_EFF = 0.088;
     static final double SWOOP_LIFT = 0.14;
@@ -78,12 +78,13 @@ public class FlightClient {
         Vec3 v = player.getDeltaMovement();
         Vec3 look = player.getLookAngle();
         double speed = v.length();
+        double maxSpeed = SkyborneConfig.MAX_SPEED.get() / 20;
 
         double dive = -look.y;
         if (dive > 0) {
             v = v.add(look.scale(DIVE_EFF * dive));
         } else if (speed > MIN_GLIDE) {
-            v = v.add(0, SWOOP_LIFT * -dive * Math.min(1, speed / MAX_SOAR), 0);
+            v = v.add(0, SWOOP_LIFT * -dive * Math.min(1, speed / maxSpeed), 0);
         }
 
         Vec3 flat = new Vec3(v.x, 0, v.z);
@@ -96,20 +97,21 @@ public class FlightClient {
 
         boolean slow = speed < WingsItem.HOVER_THRESHOLD;
         if (data.stamina <= 1) spent = true;
-        boolean hovering = slow && held && !spent;
+        boolean hovering = SkyborneConfig.HOVER.get() && slow && held && !spent;
         data.hoverBlend = Mth.lerp(0.2f, data.hoverBlend, hovering ? 1f : 0f);
         if (data.hoverBlend > 0.01f) {
             v = new Vec3(v.x * 0.9, Mth.lerp(data.hoverBlend, v.y, GRAVITY * 0.4), v.z * 0.9);
-            if (hovering) data.stamina -= 0.6f;
+            if (hovering) data.stamina -= (float) (SkyborneConfig.HOVER_COST.get() / 20);
         }
 
         if (pressed && data.canFlap() && !slow) {
-            v = v.add(look.scale(0.6)).add(0, 0.35, 0);
+            double strength = SkyborneConfig.FLAP_STRENGTH.get();
+            v = v.add(look.scale(0.6 * strength)).add(0, 0.35 * strength, 0);
             data.flap();
-            PacketDistributor.sendToServer(new FlapPayload(speed >= MAX_SOAR * 0.6));
+            PacketDistributor.sendToServer(new FlapPayload(speed >= maxSpeed * 0.6));
         }
 
-        if (v.length() > MAX_SOAR) v = v.normalize().scale(MAX_SOAR);
+        if (v.length() > maxSpeed) v = v.normalize().scale(maxSpeed);
         data.airspeed = (float) v.length();
         player.setDeltaMovement(v);
     }
@@ -149,7 +151,29 @@ public class FlightClient {
         if (!player.isFallFlying() || WingsItem.worn(player).filter(WingsItem::usable).isEmpty()) return;
         float speed = player.getData(Skyborne.FLIGHT).airspeed;
         float scale = Minecraft.getInstance().options.fovEffectScale().get().floatValue();
-        event.setNewFovModifier(event.getNewFovModifier() * (1f + scale * Math.min(0.25f, (float) (speed / MAX_SOAR) * 0.25f)));
+        event.setNewFovModifier(event.getNewFovModifier() * (1f + scale * Math.min(0.25f, (float) (speed / (SkyborneConfig.MAX_SPEED.get() / 20)) * 0.25f)));
+    }
+
+    @SubscribeEvent
+    static void soundAt(PlayLevelSoundEvent.AtPosition event) {
+        volume(event);
+    }
+
+    @SubscribeEvent
+    static void soundOn(PlayLevelSoundEvent.AtEntity event) {
+        volume(event);
+    }
+
+    private static void volume(PlayLevelSoundEvent event) {
+        if (!event.getLevel().isClientSide() || event.getSound() == null) return;
+        ResourceLocation sound = event.getSound().value().getLocation();
+        if (!sound.getNamespace().equals(Skyborne.MODID)) return;
+        String path = sound.getPath();
+        if (path.endsWith("_flap") || path.endsWith("_burst")) {
+            event.setNewVolume(event.getNewVolume() * SkyborneConfig.FLAP_VOLUME.get().floatValue());
+        } else if (path.endsWith("_deploy")) {
+            event.setNewVolume(event.getNewVolume() * SkyborneConfig.EQUIP_VOLUME.get().floatValue());
+        }
     }
 
     static void hud(GuiGraphics g, DeltaTracker delta) {

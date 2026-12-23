@@ -97,6 +97,7 @@ public class Skyborne {
         bus.addListener(this::payloads);
         NeoForge.EVENT_BUS.addListener(this::cloned);
         container.registerConfig(ModConfig.Type.CLIENT, SkyborneConfig.SPEC);
+        container.registerConfig(ModConfig.Type.SERVER, SkyborneConfig.SERVER_SPEC);
     }
 
     private void setup(FMLCommonSetupEvent event) {

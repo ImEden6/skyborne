@@ -48,7 +48,7 @@ The feathers above your hunger bar are your stamina. It comes back slowly in the
 
 ![Feathers and flames above the hunger bar](.github/images/stamina.png)
 
-Wings lose 1 durability per second of flight, about 7 minutes from new. At 1 durability they won't fly until you repair them, but they never break. They take Unbreaking and Mending.
+Wings lose 1 durability per second of flight, about 7 minutes from new. At 1 durability they won't fly until you repair them, but they never break. They take Unbreaking and Mending. Servers can change the wear rate or turn durability loss off.
 
 Don't stay above Y 200 in the Overworld in daylight. After about 10 seconds the wings overheat, lose durability and set you on fire. Dragon and Phoenix wings won't burn you, but they still take the damage.
 
@@ -70,7 +70,7 @@ The more you fly a pair, the faster stamina comes back with it. The mood in the 
 
 It works with Sodium and Iris. Shaders are tested with Complementary Reimagined and Euphoria Patches. Other packs may show the glow a bit differently.
 
-Trails, glow, wingspan and camera tilt can be changed from the mod list's config button, or in `config/skyborne-client.toml`.
+You can change trails, glow, wingspan, camera tilt and the wing sound volumes in `config/skyborne-client.toml`, and flight speed, flapping, hovering, stamina, overheating and durability in `config/skyborne-server.toml`. Both are under the mod list's config button. The server's settings apply to everyone on it.
 
 ## Building
 
