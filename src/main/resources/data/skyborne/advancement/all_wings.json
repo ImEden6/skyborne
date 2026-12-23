@@ -147,7 +147,9 @@
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
-          {}
+          {
+            "items": "skyborne:puffer_wings"
+          }
         ]
       }
     },

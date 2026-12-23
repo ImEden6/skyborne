@@ -18,7 +18,8 @@ public enum WingStyle {
     HENS("hens", 4.5f, false, () -> Items.EGG, 0xF2E2C0, 0x5C8ECC),
     BARN("barn", 3.4f, false, () -> Items.OAK_DOOR, 0xC8884C, 0xC24636),
     STUBS("stubs", 1.4f, false, () -> Items.FEATHER, 0xF29C86, 0xFFEFAC),
-    LAUNDRY("laundry", 5.7f, false, () -> Items.STRING, 0x78B4F0, 0x96C0E2);
+    LAUNDRY("laundry", 5.7f, false, () -> Items.STRING, 0x78B4F0, 0x96C0E2),
+    PUFFER("puffer", 4.1f, false, () -> Items.PUFFERFISH, 0xFFCE46, 0xFFF4CE);
 
     public final String key;
     public final float wingspan;

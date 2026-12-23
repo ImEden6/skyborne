@@ -688,5 +688,59 @@
     "sounds": [
       "skyborne:laundry_hover"
     ]
+  },
+  "puffer_flap": {
+    "subtitle": "subtitles.skyborne.puffer_flap",
+    "sounds": [
+      "skyborne:puffer_flap",
+      "skyborne:puffer_flap2",
+      "skyborne:puffer_flap3"
+    ]
+  },
+  "puffer_burst": {
+    "subtitle": "subtitles.skyborne.puffer_burst",
+    "sounds": [
+      "skyborne:puffer_burst",
+      "skyborne:puffer_burst2",
+      "skyborne:puffer_burst3"
+    ]
+  },
+  "puffer_deploy": {
+    "subtitle": "subtitles.skyborne.puffer_deploy",
+    "sounds": [
+      {
+        "name": "minecraft:entity/pufferfish/blow_out1",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:entity/pufferfish/blow_out2",
+        "volume": 0.95,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:entity/pufferfish/blow_out1",
+        "volume": 1.0,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "puffer_hum": {
+    "subtitle": "subtitles.skyborne.puffer_hum",
+    "sounds": [
+      "skyborne:puffer_hum"
+    ]
+  },
+  "puffer_wind": {
+    "subtitle": "subtitles.skyborne.puffer_wind",
+    "sounds": [
+      "skyborne:puffer_wind"
+    ]
+  },
+  "puffer_hover": {
+    "subtitle": "subtitles.skyborne.puffer_hover",
+    "sounds": [
+      "skyborne:puffer_hover"
+    ]
   }
 }

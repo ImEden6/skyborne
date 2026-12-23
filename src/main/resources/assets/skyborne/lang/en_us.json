@@ -121,5 +121,12 @@
   "subtitles.skyborne.laundry_hum": "Washing Day hum",
   "subtitles.skyborne.laundry_wind": "Washing Day wind",
   "subtitles.skyborne.laundry_hover": "Washing Day hover",
-  "item.skyborne.laundry_wings": "Washing Day"
+  "item.skyborne.laundry_wings": "Washing Day",
+  "subtitles.skyborne.puffer_flap": "Puffers flap",
+  "subtitles.skyborne.puffer_burst": "Puffers burst",
+  "subtitles.skyborne.puffer_deploy": "Puffers deploy",
+  "subtitles.skyborne.puffer_hum": "Puffers hum",
+  "subtitles.skyborne.puffer_wind": "Puffers wind",
+  "subtitles.skyborne.puffer_hover": "Puffers hover",
+  "item.skyborne.puffer_wings": "Puffers"
 }
