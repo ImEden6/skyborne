@@ -1,12 +1,12 @@
 # Skyborne
 
-Eight pairs of wings for Minecraft 1.21.1 on NeoForge. You wear them in the Curios back slot, so your chestplate stays on. They fly like an elytra that can also flap and hover, and each pair has its own model, animations, sounds and particles.
+Fifteen pairs of wings for Minecraft 1.21.1 on NeoForge. You wear them in the Curios back slot, so your chestplate stays on. They fly like an elytra that can also flap and hover, and each pair has its own model, animations, sounds and particles.
 
-![All eight pairs in flight](.github/images/wings.png)
+![Eight of the pairs in flight](.github/images/wings.png)
 
 ## The wings
 
-All eight share one recipe. `R` is the material in the table, `P` is a phantom membrane and `F` is a feather. The same material repairs them in an anvil.
+All fifteen share one recipe. `R` is the material in the table, `P` is a phantom membrane and `F` is a feather. The same material repairs them in an anvil.
 
 ```
 R P R
@@ -24,6 +24,15 @@ R   R
 | Phoenix | Blaze powder | 5.8 blocks |
 | Skeletal | Bone | 5.6 blocks |
 | Void | Popped chorus fruit | 5.9 blocks |
+| Hrmm | Emerald | 5.3 blocks |
+| Hired Hens | Egg | 4.5 blocks |
+| Barn Doors | Oak door | 3.4 blocks |
+| Stubs | Feather | 1.4 blocks |
+| Washing Day | String | 5.7 blocks |
+| Puffers | Pufferfish | 4.1 blocks |
+| Work in Progress | Scaffolding | 5.7 blocks |
+
+The last seven pairs in the table are joke wings.
 
 Wingspan is only how they look. They all fly the same.
 

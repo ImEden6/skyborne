@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 - 2026-12-23
+
+- seven joke pairs: hrmm, hired hens, barn doors, stubs, washing day, puffers and work in progress
+- each has its own model, animations, sounds and particles, some of the sounds are vanilla ones like the villager, chicken and door
+- the full collection advancement wants all fifteen now
+- all wing sounds are about equally loud now, so most of the old eight got a bit quieter
+- void's big flap ends in dark air now instead of bubbles, and one of them no longer drags on for ten seconds
+
 ## 1.0.0 - 2026-12-22
 
 first release
