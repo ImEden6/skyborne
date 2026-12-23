@@ -128,5 +128,12 @@
   "subtitles.skyborne.puffer_hum": "Puffers hum",
   "subtitles.skyborne.puffer_wind": "Puffers wind",
   "subtitles.skyborne.puffer_hover": "Puffers hover",
-  "item.skyborne.puffer_wings": "Puffers"
+  "item.skyborne.puffer_wings": "Puffers",
+  "subtitles.skyborne.scaffold_flap": "Work in Progress flap",
+  "subtitles.skyborne.scaffold_burst": "Work in Progress burst",
+  "subtitles.skyborne.scaffold_deploy": "Work in Progress deploy",
+  "subtitles.skyborne.scaffold_hum": "Work in Progress hum",
+  "subtitles.skyborne.scaffold_wind": "Work in Progress wind",
+  "subtitles.skyborne.scaffold_hover": "Work in Progress hover",
+  "item.skyborne.scaffold_wings": "Work in Progress"
 }

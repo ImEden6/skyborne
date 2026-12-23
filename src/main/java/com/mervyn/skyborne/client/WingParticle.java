@@ -61,6 +61,9 @@ public class WingParticle extends TextureSheetParticle {
         TRAIL.put(WingStyle.PUFFER, new Look(0.09f, 1f, 26, -0.05f, 0.9f, 0.003f, 0f, 0.015f, 0f, 0.9f, 0.2f, 0, 3, 0));
         GAP.put(WingStyle.PUFFER, new Gap(0.4, 0.15));
         SPARK.put(WingStyle.PUFFER, new Look(0.18f, 1.4f, 20, -0.02f, 0.88f, 0f, 0f, 0.05f, 0f, 1f, 0.05f, 0, 4, 0));
+        TRAIL.put(WingStyle.SCAFFOLD, new Look(0.10f, 1f, 28, 0.12f, 0.92f, 0f, 0.03f, 0.015f, 0f, 1f, 0.3f, 0, 0, 0));
+        GAP.put(WingStyle.SCAFFOLD, new Gap(0.4, 0.15));
+        SPARK.put(WingStyle.SCAFFOLD, new Look(0.12f, 1f, 26, 0.45f, 0.96f, 0f, 0.15f, 0.09f, 0f, 1f, 0.1f, 0, 0, 0));
     }
 
     static final int SHADER_GLOW = 13;

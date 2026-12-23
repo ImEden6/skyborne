@@ -126,6 +126,12 @@ public class WingTrails {
         spot(WingStyle.PUFFER, Kind.SKIN, "wing_left_mouth", 20.7f, 28.5f, -0.5f, 20.7f, 28.5f, -0.5f);
         spot(WingStyle.PUFFER, Kind.SKIN, "wing_left_fish", 20.7f, 19.5f, 11.5f, 20.7f, 19.5f, 11.5f);
         spot(WingStyle.PUFFER, Kind.SKIN, "wing_left_body", 20.7f, 19.5f, -5.0f, 20.7f, 19.5f, -5.0f);
+        spot(WingStyle.SCAFFOLD, Kind.LEAD, "wing_left_tip_lead", 46.0f, 26.2f, 5.0f, 45.7f, 26.6f, 9.6f);
+        spot(WingStyle.SCAFFOLD, Kind.TIP, "wing_left_bucket", 39.2f, 2.6f, 5.0f, 40.4f, 3.4f, 6.9f);
+        spot(WingStyle.SCAFFOLD, Kind.SKIN, "wing_left_tip_low", 39.2f, 13.2f, 5.0f, 38.7f, 13.7f, 8.6f);
+        spot(WingStyle.SCAFFOLD, Kind.SKIN, "wing_left_tip", 30.6f, 31.8f, 5.0f, 30.5f, 32.4f, 7.5f);
+        spot(WingStyle.SCAFFOLD, Kind.SKIN, "wing_left_plank", 23.8f, 17.8f, 5.0f, 23.1f, 19.8f, 0.9f);
+        spot(WingStyle.SCAFFOLD, Kind.SKIN, "wing_left_mid", 18.0f, 7.4f, 5.0f, 18.1f, 7.8f, 6.5f);
     }
 
     enum Kind {LEAD, TIP, SKIN}

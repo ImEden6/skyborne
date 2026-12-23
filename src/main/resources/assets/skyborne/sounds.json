@@ -742,5 +742,83 @@
     "sounds": [
       "skyborne:puffer_hover"
     ]
+  },
+  "scaffold_flap": {
+    "subtitle": "subtitles.skyborne.scaffold_flap",
+    "sounds": [
+      {
+        "name": "minecraft:block/scaffold/place1",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/scaffold/place3",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/scaffold/place2",
+        "volume": 1.0,
+        "pitch": 1
+      }
+    ]
+  },
+  "scaffold_burst": {
+    "subtitle": "subtitles.skyborne.scaffold_burst",
+    "sounds": [
+      {
+        "name": "minecraft:block/bamboo_wood_fence/toggle3",
+        "volume": 1.0,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:block/bamboo_wood_fence/toggle2",
+        "volume": 1.0,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:block/bamboo_wood_fence/toggle4",
+        "volume": 1.0,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "scaffold_deploy": {
+    "subtitle": "subtitles.skyborne.scaffold_deploy",
+    "sounds": [
+      {
+        "name": "minecraft:block/bamboo_wood_door/toggle4",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/bamboo_wood_door/toggle2",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/bamboo_wood_door/toggle1",
+        "volume": 1.0,
+        "pitch": 1
+      }
+    ]
+  },
+  "scaffold_hum": {
+    "subtitle": "subtitles.skyborne.scaffold_hum",
+    "sounds": [
+      "skyborne:scaffold_hum"
+    ]
+  },
+  "scaffold_wind": {
+    "subtitle": "subtitles.skyborne.scaffold_wind",
+    "sounds": [
+      "skyborne:scaffold_wind"
+    ]
+  },
+  "scaffold_hover": {
+    "subtitle": "subtitles.skyborne.scaffold_hover",
+    "sounds": [
+      "skyborne:scaffold_hover"
+    ]
   }
 }
