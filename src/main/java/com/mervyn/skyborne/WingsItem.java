@@ -107,6 +107,12 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
     }
 
     @Override
+    public void onEquipFromUse(SlotContext ctx, ItemStack stack) {
+        LivingEntity entity = ctx.entity();
+        entity.level().playSound(null, entity.blockPosition(), Skyborne.sound(style, "deploy"), entity.getSoundSource(), 1f, 1f);
+    }
+
+    @Override
     public void curioTick(SlotContext ctx, ItemStack stack) {
         if (!(ctx.entity() instanceof Player player)) return;
         FlightData data = player.getData(Skyborne.FLIGHT);
