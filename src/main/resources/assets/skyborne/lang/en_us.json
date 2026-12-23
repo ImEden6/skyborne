@@ -93,5 +93,12 @@
   "subtitles.skyborne.hrmm_hum": "Hrmm hum",
   "subtitles.skyborne.hrmm_wind": "Hrmm wind",
   "subtitles.skyborne.hrmm_hover": "Hrmm hover",
-  "item.skyborne.hrmm_wings": "Hrmm"
+  "item.skyborne.hrmm_wings": "Hrmm",
+  "subtitles.skyborne.hens_flap": "Hired Hens flap",
+  "subtitles.skyborne.hens_burst": "Hired Hens burst",
+  "subtitles.skyborne.hens_deploy": "Hired Hens deploy",
+  "subtitles.skyborne.hens_hum": "Hired Hens hum",
+  "subtitles.skyborne.hens_wind": "Hired Hens wind",
+  "subtitles.skyborne.hens_hover": "Hired Hens hover",
+  "item.skyborne.hens_wings": "Hired Hens"
 }

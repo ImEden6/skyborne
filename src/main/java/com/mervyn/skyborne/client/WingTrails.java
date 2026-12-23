@@ -101,6 +101,11 @@ public class WingTrails {
         spot(WingStyle.HRMM, Kind.SKIN, "wing_left_hand", 37.5f, 23.4f, 6.0f, 37.4f, 24.3f, 7.7f);
         spot(WingStyle.HRMM, Kind.SKIN, "wing_left_forearm", 32.6f, 17.7f, 6.0f, 32.6f, 18.5f, 7.6f);
         spot(WingStyle.HRMM, Kind.SKIN, "wing_left_hand", 34.5f, 20.6f, 4.0f, 34.4f, 21.4f, 5.7f);
+        spot(WingStyle.HENS, Kind.LEAD, "wing_left_outer_tip", 36.1f, 18.2f, 11.4f, 35.5f, 18.2f, 15.4f);
+        spot(WingStyle.HENS, Kind.TIP, "wing_left_body", 17.0f, 7.3f, 19.6f, 16.4f, 7.3f, 20.1f);
+        spot(WingStyle.HENS, Kind.SKIN, "wing_left_outer", 25.5f, 11.0f, 11.5f, 25.2f, 11.0f, 12.8f);
+        spot(WingStyle.HENS, Kind.SKIN, "wing_left_inner_tip", -2.1f, 18.2f, 11.4f, 1.3f, 18.2f, 21.5f);
+        spot(WingStyle.HENS, Kind.SKIN, "wing_left_feet", 17.0f, 3.8f, 6.3f, 16.9f, 3.8f, 6.3f);
     }
 
     enum Kind {LEAD, TIP, SKIN}
@@ -213,7 +218,10 @@ public class WingTrails {
         if (flap > f.flap) {
             Vec3 push = motion.scale(0.3).add(0, -0.05, 0);
             scatter(mc, f, body, all, true, BURST_TRAILS * density, push, 0.1);
-            scatter(mc, f, body, all, false, BURST_SPARKS * density, push, 0.1);
+            scatter(mc, f, body, all, false, switch (wings.style) {
+                case HENS -> 28 * density;
+                default -> BURST_SPARKS * density;
+            }, push, 0.1);
         }
         f.flap = flap;
 

@@ -400,5 +400,87 @@
     "sounds": [
       "skyborne:hrmm_hover"
     ]
+  },
+  "hens_flap": {
+    "subtitle": "subtitles.skyborne.hens_flap",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.53,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.55,
+        "pitch": 0.78
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.56,
+        "pitch": 0.85
+      }
+    ]
+  },
+  "hens_burst": {
+    "subtitle": "subtitles.skyborne.hens_burst",
+    "sounds": [
+      {
+        "name": "minecraft:mob/chicken/hurt1",
+        "volume": 0.67,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:mob/chicken/hurt2",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:mob/chicken/hurt1",
+        "volume": 0.71,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "hens_deploy": {
+    "subtitle": "subtitles.skyborne.hens_deploy",
+    "sounds": [
+      {
+        "name": "minecraft:mob/chicken/say1",
+        "volume": 1.0,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/chicken/say2",
+        "volume": 1.0,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/chicken/say3",
+        "volume": 1.0,
+        "pitch": 0.85
+      }
+    ]
+  },
+  "hens_hum": {
+    "subtitle": "subtitles.skyborne.hens_hum",
+    "sounds": [
+      "skyborne:hens_hum"
+    ]
+  },
+  "hens_wind": {
+    "subtitle": "subtitles.skyborne.hens_wind",
+    "sounds": [
+      "skyborne:hens_wind"
+    ]
+  },
+  "hens_hover": {
+    "subtitle": "subtitles.skyborne.hens_hover",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/loop",
+        "volume": 0.9,
+        "pitch": 0.8
+      }
+    ]
   }
 }

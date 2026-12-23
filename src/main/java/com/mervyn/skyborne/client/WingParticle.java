@@ -46,6 +46,9 @@ public class WingParticle extends TextureSheetParticle {
         TRAIL.put(WingStyle.HRMM, new Look(0.11f, 0.8f, 24, -0.03f, 0.9f, 0f, 0f, 0.015f, 0f, 1f, 0.3f, 12, 3, 0));
         GAP.put(WingStyle.HRMM, new Gap(0.4, 0.15));
         SPARK.put(WingStyle.HRMM, new Look(0.15f, 1.3f, 26, -0.04f, 0.9f, 0f, 0f, 0.06f, 0f, 1f, 0.3f, 0, 4, 0));
+        TRAIL.put(WingStyle.HENS, new Look(0.13f, 1f, 80, 0.05f, 0.84f, 0.018f, -0.15f, 0.06f, 0f, 1f, 0.12f, 0, 0, 0));
+        GAP.put(WingStyle.HENS, new Gap(1.8, 0.45));
+        SPARK.put(WingStyle.HENS, new Look(0.22f, 1f, 120, 0.07f, 0.82f, 0.02f, -0.15f, 0.24f, 0f, 1f, 0.12f, 0, 0, 0));
     }
 
     static final int SHADER_GLOW = 13;
@@ -81,7 +84,7 @@ public class WingParticle extends TextureSheetParticle {
         glow = shaders ? Math.min(look.glow, SHADER_GLOW) : look.glow;
         phase = random.nextFloat() * Mth.TWO_PI;
         spin = random.nextBoolean() ? look.spin : -look.spin;
-        if (look.spin > 0) roll = oRoll = phase;
+        if (look.spin != 0) roll = oRoll = phase;
         firstFrame = random.nextInt(look.lateStart + 1);
         if (look.frames > 0) animate();
         else pickSprite(sprites);
@@ -107,7 +110,7 @@ public class WingParticle extends TextureSheetParticle {
         zd += (homeZ - z) * look.pull + Mth.sin(age * 0.25f + phase) * look.sway;
         super.tick();
         oRoll = roll;
-        if (!onGround) roll += spin;
+        if (!onGround) roll += look.spin < 0 ? spin * Mth.cos(age * 0.25f + phase) : spin;
         alpha = look.alpha * Mth.clamp((1f - (float) age / lifetime) / look.fade, 0f, 1f);
         if (look.frames > 0) animate();
     }

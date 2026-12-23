@@ -107,7 +107,9 @@
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
-          {}
+          {
+            "items": "skyborne:hens_wings"
+          }
         ]
       }
     },
