@@ -24,7 +24,7 @@
   "advancements.skyborne.root.title": "Skyborne",
   "advancements.skyborne.root.description": "Get a pair of wings",
   "advancements.skyborne.all_wings.title": "Full Collection",
-  "advancements.skyborne.all_wings.description": "Collect all eight pairs of wings",
+  "advancements.skyborne.all_wings.description": "Collect every pair of wings",
   "skyborne.personality.mood": "The wings feel %s",
   "skyborne.personality.restless": "restless",
   "skyborne.personality.content": "content",
@@ -86,5 +86,12 @@
   "subtitles.skyborne.cyber_hum": "Cyber Wings hum",
   "subtitles.skyborne.cyber_wind": "Cyber Wings wind",
   "subtitles.skyborne.cyber_hover": "Cyber Wings hover",
-  "item.skyborne.cyber_wings": "Cyber Wings"
+  "item.skyborne.cyber_wings": "Cyber Wings",
+  "subtitles.skyborne.hrmm_flap": "Hrmm flap",
+  "subtitles.skyborne.hrmm_burst": "Hrmm burst",
+  "subtitles.skyborne.hrmm_deploy": "Hrmm deploy",
+  "subtitles.skyborne.hrmm_hum": "Hrmm hum",
+  "subtitles.skyborne.hrmm_wind": "Hrmm wind",
+  "subtitles.skyborne.hrmm_hover": "Hrmm hover",
+  "item.skyborne.hrmm_wings": "Hrmm"
 }

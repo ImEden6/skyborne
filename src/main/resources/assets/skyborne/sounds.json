@@ -334,5 +334,71 @@
     "sounds": [
       "skyborne:cyber_hover"
     ]
+  },
+  "hrmm_flap": {
+    "subtitle": "subtitles.skyborne.hrmm_flap",
+    "sounds": [
+      "skyborne:hrmm_flap",
+      "skyborne:hrmm_flap2",
+      "skyborne:hrmm_flap3"
+    ]
+  },
+  "hrmm_burst": {
+    "subtitle": "subtitles.skyborne.hrmm_burst",
+    "sounds": [
+      {
+        "name": "minecraft:mob/villager/yes1",
+        "volume": 0.89,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:mob/villager/yes2",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:mob/villager/haggle1",
+        "volume": 1.0,
+        "pitch": 1
+      }
+    ]
+  },
+  "hrmm_deploy": {
+    "subtitle": "subtitles.skyborne.hrmm_deploy",
+    "sounds": [
+      {
+        "name": "minecraft:mob/villager/idle1",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:mob/villager/idle2",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:mob/villager/idle3",
+        "volume": 1.0,
+        "pitch": 1
+      }
+    ]
+  },
+  "hrmm_hum": {
+    "subtitle": "subtitles.skyborne.hrmm_hum",
+    "sounds": [
+      "skyborne:hrmm_hum"
+    ]
+  },
+  "hrmm_wind": {
+    "subtitle": "subtitles.skyborne.hrmm_wind",
+    "sounds": [
+      "skyborne:hrmm_wind"
+    ]
+  },
+  "hrmm_hover": {
+    "subtitle": "subtitles.skyborne.hrmm_hover",
+    "sounds": [
+      "skyborne:hrmm_hover"
+    ]
   }
 }

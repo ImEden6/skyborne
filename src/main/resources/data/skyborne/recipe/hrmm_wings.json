@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "RCR",
+    "MFM",
+    "R R"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:emerald"
+    },
+    "C": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "M": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "F": {
+      "item": "minecraft:feather"
+    }
+  },
+  "result": {
+    "id": "skyborne:hrmm_wings",
+    "count": 1
+  }
+}

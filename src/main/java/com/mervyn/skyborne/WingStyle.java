@@ -13,7 +13,8 @@ public enum WingStyle {
     PHOENIX("phoenix", 5.8f, true, () -> Items.BLAZE_POWDER, 0xFF8A2A, 0xF0561A),
     VOID("void", 5.9f, true, () -> Items.POPPED_CHORUS_FRUIT, 0x9A4AE0, 0x7C38C0),
     SKELETAL("skeletal", 5.6f, true, () -> Items.BONE, 0x9FD8E8, 0x6CA6AC),
-    CYBER("cyber", 5.6f, true, () -> Items.QUARTZ, 0x30E0F0, 0x4FB4DC);
+    CYBER("cyber", 5.6f, true, () -> Items.QUARTZ, 0x30E0F0, 0x4FB4DC),
+    HRMM("hrmm", 5.3f, false, () -> Items.EMERALD, 0x3CD070, 0x8A685F);
 
     public final String key;
     public final float wingspan;
