@@ -107,5 +107,12 @@
   "subtitles.skyborne.barn_hum": "Barn Doors hum",
   "subtitles.skyborne.barn_wind": "Barn Doors wind",
   "subtitles.skyborne.barn_hover": "Barn Doors hover",
-  "item.skyborne.barn_wings": "Barn Doors"
+  "item.skyborne.barn_wings": "Barn Doors",
+  "subtitles.skyborne.stubs_flap": "Stubs flap",
+  "subtitles.skyborne.stubs_burst": "Stubs burst",
+  "subtitles.skyborne.stubs_deploy": "Stubs deploy",
+  "subtitles.skyborne.stubs_hum": "Stubs hum",
+  "subtitles.skyborne.stubs_wind": "Stubs wind",
+  "subtitles.skyborne.stubs_hover": "Stubs hover",
+  "item.skyborne.stubs_wings": "Stubs"
 }

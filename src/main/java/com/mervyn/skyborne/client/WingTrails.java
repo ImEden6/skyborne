@@ -111,6 +111,10 @@ public class WingTrails {
         spot(WingStyle.BARN, Kind.SKIN, "wing_left_door", 27.0f, 15.5f, 8.2f, 26.9f, 15.9f, 9.9f);
         spot(WingStyle.BARN, Kind.SKIN, "wing_left_door", 19.5f, 11.0f, 8.2f, 19.5f, 11.3f, 9.1f);
         spot(WingStyle.BARN, Kind.SKIN, "wing_left_latch", 29.0f, 18.0f, 6.9f, 26.9f, 13.9f, 8.6f);
+        spot(WingStyle.STUBS, Kind.LEAD, "wing_left_feather1", 11.2f, 21.2f, 5.2f, 9.7f, 24.9f, 5.7f);
+        spot(WingStyle.STUBS, Kind.SKIN, "wing_left_feather2", 11.0f, 18.0f, 5.6f, 11.3f, 21.1f, 6.1f);
+        spot(WingStyle.STUBS, Kind.SKIN, "wing_left_feather3", 8.6f, 15.9f, 5.0f, 9.4f, 17.5f, 5.3f);
+        spot(WingStyle.STUBS, Kind.SKIN, "wing_left_root", 4.1f, 23.0f, 6.2f, 2.9f, 22.7f, 6.2f);
     }
 
     enum Kind {LEAD, TIP, SKIN}
@@ -224,6 +228,7 @@ public class WingTrails {
             Vec3 push = motion.scale(0.3).add(0, -0.05, 0);
             scatter(mc, f, body, all, true, BURST_TRAILS * density, push, 0.1);
             scatter(mc, f, body, all, false, switch (wings.style) {
+                case STUBS -> 1;
                 case HENS -> 28 * density;
                 default -> BURST_SPARKS * density;
             }, push, 0.1);

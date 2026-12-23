@@ -560,5 +560,91 @@
     "sounds": [
       "skyborne:barn_hover"
     ]
+  },
+  "stubs_flap": {
+    "subtitle": "subtitles.skyborne.stubs_flap",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.45,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.44,
+        "pitch": 1.22
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.45,
+        "pitch": 1.26
+      }
+    ]
+  },
+  "stubs_burst": {
+    "subtitle": "subtitles.skyborne.stubs_burst",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.61,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.62,
+        "pitch": 1.22
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.63,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "stubs_deploy": {
+    "subtitle": "subtitles.skyborne.stubs_deploy",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.51,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.53,
+        "pitch": 1.05
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.52,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "stubs_hum": {
+    "subtitle": "subtitles.skyborne.stubs_hum",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/loop",
+        "volume": 0.32,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "stubs_wind": {
+    "subtitle": "subtitles.skyborne.stubs_wind",
+    "sounds": [
+      "skyborne:stubs_wind"
+    ]
+  },
+  "stubs_hover": {
+    "subtitle": "subtitles.skyborne.stubs_hover",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/loop",
+        "volume": 0.64,
+        "pitch": 1.3
+      }
+    ]
   }
 }
