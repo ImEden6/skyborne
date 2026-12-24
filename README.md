@@ -43,6 +43,7 @@ Take off like you would with an elytra, by pressing jump in mid-air.
 - Press jump while gliding to flap. It pushes you forward and up, and costs stamina.
 - Slow down and hold jump to hover until your stamina runs out.
 - Look down to build speed, then look up to turn it into height.
+- Wings don't work in water or lava.
 
 The feathers above your hunger bar are your stamina. It comes back slowly in the air and much faster on the ground. A row of flames shows up above the feathers when your wings are overheating.
 
@@ -60,6 +61,7 @@ The more you fly a pair, the faster stamina comes back with it. The mood in the 
 - Craft two different pairs together to mix them. You keep the first pair, and its right wing becomes the second pair's.
 - Craft a pair with shears to remove the right wing. Do it again to get it back.
 - Right-click an armour stand to put wings on it. Sneak and right-click with an empty hand to spread or fold them.
+- Resource packs can change the trails, with the files in `assets/skyborne_wings/wing_trails/`.
 
 ## Requirements
 

@@ -56,7 +56,7 @@ public class FlightClient {
         boolean jump = mc.options.keyJump.isDown();
         prevRoll = roll;
         if (!jump && player.getData(SkyborneWings.FLIGHT).stamina >= 15) spent = false;
-        boolean flying = stack.getItem() instanceof WingsItem && player.isFallFlying() && WingsItem.usable(stack);
+        boolean flying = stack.getItem() instanceof WingsItem && player.isFallFlying() && !WingsItem.wet(player) && WingsItem.usable(stack);
         if (flying) {
             WingStyle style = ((WingsItem) stack.getItem()).style;
             fly(player, style, jump && !jumpWasDown && wasFlying, jump);
@@ -95,7 +95,7 @@ public class FlightClient {
             v = new Vec3(flat.x, v.y, flat.z);
         }
 
-        boolean slow = speed < WingsItem.HOVER_THRESHOLD;
+        boolean slow = speed < WingsItem.hoverSpeed();
         if (data.stamina <= 1) spent = true;
         boolean hovering = SkyborneWingsConfig.HOVER.get() && slow && held && !spent;
         data.hoverBlend = Mth.lerp(0.2f, data.hoverBlend, hovering ? 1f : 0f);
@@ -148,7 +148,7 @@ public class FlightClient {
     @SubscribeEvent
     static void fov(ComputeFovModifierEvent event) {
         Player player = event.getPlayer();
-        if (!player.isFallFlying() || WingsItem.worn(player).filter(WingsItem::usable).isEmpty()) return;
+        if (!player.isFallFlying() || WingsItem.wet(player) || WingsItem.worn(player).filter(WingsItem::usable).isEmpty()) return;
         float speed = player.getData(SkyborneWings.FLIGHT).airspeed;
         float scale = Minecraft.getInstance().options.fovEffectScale().get().floatValue();
         event.setNewFovModifier(event.getNewFovModifier() * (1f + scale * Math.min(0.25f, (float) (speed / (SkyborneWingsConfig.MAX_SPEED.get() / 20)) * 0.25f)));

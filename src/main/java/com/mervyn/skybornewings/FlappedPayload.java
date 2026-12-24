@@ -18,7 +18,9 @@ public record FlappedPayload(int player) implements CustomPacketPayload {
 
     public static void handle(FlappedPayload payload, IPayloadContext ctx) {
         if (ctx.player().level().getEntity(payload.player) instanceof Player player) {
-            player.getData(SkyborneWings.FLIGHT).flapTicks = FlightData.FLAP_ANIM;
+            FlightData data = player.getData(SkyborneWings.FLIGHT);
+            data.flapTicks = FlightData.FLAP_ANIM;
+            data.flaps++;
         }
     }
 }

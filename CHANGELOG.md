@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.1 - 2026-12-24
+
+- nearly worn wings lose durability from overheating now
+- taking off no longer adds to the wings' bond
+- flapping works at lower speeds when a server lowers the top speed
+- wing trails can be changed with a resource pack
+- wings stop working in water and lava
+- flaps don't get dropped by a lagging server any more
+- wearing two pairs no longer runs stamina and heat twice, only the first pair wears down
+- worn out wings no longer overheat you when you glide on an elytra
+- mixing a second pair into a one winged pair gives it both wings back
+- short flights count towards wear and bond now
+- with wingspanBlocks set, each half of a mixed pair is sized properly, trails too
+- the flap animation plays on every flap when the cooldown is short
+
 ## 1.1.0 - 2026-12-24
 
 - renamed to skyborne wings, the mod id is skyborne_wings now. wings and settings from 1.0.0 don't carry over

@@ -24,8 +24,6 @@ public class WingCurioRenderer implements ICurioRenderer {
         LivingEntity entity = ctx.entity();
         WingCustomization custom = stack.getOrDefault(SkyborneWings.CUSTOMIZATION, WingCustomization.NONE);
 
-        pose.pushPose();
-        pose.scale(wings.span() / wings.style.wingspan, 1f, 1f);
         WingTrails.Flyer flyer = WingTrails.capture(entity, pose, partialTicks);
         WingRenderer main = WingRenderer.of(wings.style);
         main.hideLeft = false;
@@ -41,14 +39,16 @@ public class WingCurioRenderer implements ICurioRenderer {
                 second.hideLeft = false;
             });
         }
-        pose.popPose();
     }
 
     private static void draw(WingRenderer r, LivingEntity entity, ItemStack stack, HumanoidModel<?> humanoid, PoseStack pose,
                              int light, WingTrails.Flyer flyer) {
+        pose.pushPose();
+        pose.scale(WingsItem.stretch(r.style), 1f, 1f);
         r.prepForRender(entity, stack, EquipmentSlot.CHEST, humanoid);
         r.flyer = flyer;
         r.renderToBuffer(pose, null, light, OverlayTexture.NO_OVERLAY, -1);
         r.flyer = null;
+        pose.popPose();
     }
 }

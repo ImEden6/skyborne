@@ -40,7 +40,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class WingsItem extends Item implements GeoItem, ICurioItem {
-    public static final float HOVER_THRESHOLD = 0.42f;
+    private static final float HOVER_THRESHOLD = 0.42f;
 
     private static final RawAnimation FOLDED = RawAnimation.begin().thenLoop("idle_folded");
     private static final RawAnimation SOAR = RawAnimation.begin().thenLoop("soar_glide");
@@ -72,6 +72,15 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
         return !durabilityLoss() || stack.getDamageValue() < stack.getMaxDamage() - 1;
     }
 
+    public static double hoverSpeed() {
+        double maxSpeed = SkyborneWingsConfig.SERVER_SPEC.isLoaded() ? SkyborneWingsConfig.MAX_SPEED.get() : SkyborneWingsConfig.MAX_SPEED.getDefault();
+        return Math.min(HOVER_THRESHOLD, maxSpeed / 20 / 2);
+    }
+
+    public static boolean wet(Entity entity) {
+        return entity.isInWater() || entity.isInLava();
+    }
+
     private static boolean durabilityLoss() {
         return !SkyborneWingsConfig.SERVER_SPEC.isLoaded() || SkyborneWingsConfig.DURABILITY_LOSS.get();
     }
@@ -79,6 +88,11 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
     public float span() {
         double override = SkyborneWingsConfig.WINGSPAN.get();
         return override > 0 ? (float) override : style.wingspan;
+    }
+
+    public static float stretch(WingStyle style) {
+        double override = SkyborneWingsConfig.WINGSPAN.get();
+        return override > 0 ? (float) override / style.wingspan : 1f;
     }
 
     @Override
@@ -123,7 +137,7 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
 
     @Override
     public void curioTick(SlotContext ctx, ItemStack stack) {
-        if (!(ctx.entity() instanceof Player player)) return;
+        if (!(ctx.entity() instanceof Player player) || worn(player).orElse(null) != stack) return;
         FlightData data = player.getData(SkyborneWings.FLIGHT);
         int bond = stack.getOrDefault(SkyborneWings.BOND, 0);
         data.tick(player.isFallFlying(), bond / 40000f);
@@ -133,15 +147,15 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
             PacketDistributor.sendToPlayer(server, new HeatPayload(data.sentHeat));
         }
         ServerLevel level = server.serverLevel();
-        if (!player.isFallFlying()) {
+        if (!player.isFallFlying() || wet(player) || !usable(stack)) {
             data.icarusHeat = Math.max(0, data.icarusHeat - 1);
             return;
         }
-        int flown = player.getFallFlyingTicks();
-        if (durabilityLoss() && flown > 0 && flown % (SkyborneWingsConfig.WEAR_INTERVAL.get() * 20) == 0 && stack.getDamageValue() < stack.getMaxDamage() - 1) {
+        data.flown++;
+        if (durabilityLoss() && data.flown % (SkyborneWingsConfig.WEAR_INTERVAL.get() * 20) == 0) {
             stack.hurtAndBreak(1, level, player, item -> CuriosApi.broadcastCurioBreakEvent(ctx));
         }
-        if (flown % 200 == 0 && bond < 1000) {
+        if (data.flown % 200 == 0 && bond < 1000) {
             stack.set(SkyborneWings.BOND, bond + 1);
         }
         boolean sunlit = SkyborneWingsConfig.OVERHEATING.get() && level.dimension() == Level.OVERWORLD && level.isDay()
@@ -152,8 +166,8 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
             data.icarusHeat = 60;
             player.displayClientMessage(Component.translatable("skyborne_wings.message.icarus").withStyle(ChatFormatting.GOLD), true);
             if (!style.fireproof()) player.igniteForSeconds(2);
-            int damage = SkyborneWingsConfig.OVERHEAT_DAMAGE.get();
-            if (durabilityLoss() && damage > 0 && stack.getDamageValue() < stack.getMaxDamage() - damage - 2) {
+            int damage = Math.min(SkyborneWingsConfig.OVERHEAT_DAMAGE.get(), stack.getMaxDamage() - 1 - stack.getDamageValue());
+            if (durabilityLoss() && damage > 0) {
                 stack.hurtAndBreak(damage, level, player, item -> CuriosApi.broadcastCurioBreakEvent(ctx));
             }
         }
@@ -179,20 +193,24 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "wings", 4, this::pose));
+        int[] flaps = new int[1];
+        controllers.add(new AnimationController<>(this, "wings", 4, state -> pose(state, flaps)));
     }
 
-    private PlayState pose(AnimationState<WingsItem> state) {
+    private PlayState pose(AnimationState<WingsItem> state, int[] flaps) {
         Entity entity = state.getData(DataTickets.ENTITY);
         ItemStack stack = state.getData(DataTickets.ITEMSTACK);
         if (entity instanceof ArmorStand) {
             boolean spread = stack != null && stack.getOrDefault(SkyborneWings.STAND_SPREAD, false);
             return state.setAndContinue(spread ? SOAR : FOLDED);
         }
-        if (!(entity instanceof LivingEntity living) || !living.isFallFlying()) {
+        if (!(entity instanceof LivingEntity living) || !living.isFallFlying() || wet(living)) {
             return state.setAndContinue(FOLDED);
         }
         if (living instanceof Player player && player.getData(SkyborneWings.FLIGHT).flapTicks > 0) {
+            int count = player.getData(SkyborneWings.FLIGHT).flaps;
+            if (count != flaps[0]) state.getController().forceAnimationReset();
+            flaps[0] = count;
             return state.setAndContinue(FLAP);
         }
         double dx = living.getX() - living.xo, dy = living.getY() - living.yo, dz = living.getZ() - living.zo;
@@ -200,7 +218,7 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
         float pitch = living.getXRot();
         if (pitch > 35) return state.setAndContinue(DIVE);
         if (pitch < -25) return state.setAndContinue(CLIMB);
-        if (speed < HOVER_THRESHOLD) return state.setAndContinue(HOVER);
+        if (speed < hoverSpeed()) return state.setAndContinue(HOVER);
         return state.setAndContinue(SOAR);
     }
 

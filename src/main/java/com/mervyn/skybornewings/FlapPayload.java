@@ -23,7 +23,7 @@ public record FlapPayload(boolean burst) implements CustomPacketPayload {
         if (!(ctx.player() instanceof ServerPlayer player)) return;
         WingsItem.worn(player).filter(WingsItem::usable).ifPresent(stack -> {
             FlightData data = player.getData(SkyborneWings.FLIGHT);
-            if (!player.isFallFlying() || !data.canFlap()) return;
+            if (!player.isFallFlying() || WingsItem.wet(player) || data.cooldown > SkyborneWingsConfig.FLAP_COOLDOWN.get() / 2) return;
             data.flap();
             WingStyle style = ((WingsItem) stack.getItem()).style;
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(),

@@ -1,0 +1,32 @@
+{
+  "trail": {
+    "size": 0.1,
+    "end_scale": 0.8,
+    "lifetime": 24,
+    "gravity": -0.05,
+    "drag": 0.93,
+    "speed": 0.015,
+    "glow": 15,
+    "frames": 3
+  },
+  "spark": {
+    "size": 0.15,
+    "end_scale": 2,
+    "lifetime": 28,
+    "gravity": -0.06,
+    "drag": 0.92,
+    "speed": 0.06,
+    "opacity": 0.9,
+    "fade_out": 0.5,
+    "frames": 4
+  },
+  "spots": [
+    {"kind": "lead", "bone": "wing_left_finger1", "rest": [48.6, 27.3, 4.6], "soar": [48.1, 28.3, 10.2]},
+    {"kind": "tip", "bone": "wing_left_finger2", "rest": [42.8, 12.7, 4.9], "soar": [42.4, 13.6, 10.5]},
+    {"kind": "tip", "bone": "wing_left_finger3", "rest": [28.8, 6.7, 5.3], "soar": [28.6, 7.4, 9.5]},
+    {"kind": "skin", "bone": "wing_left_web1", "rest": [38.7, 19.7, 4.9], "soar": [38.3, 20.5, 9.6]},
+    {"kind": "skin", "bone": "wing_left_web2", "rest": [30.6, 13.3, 5.2], "soar": [30.2, 14, 9.3]},
+    {"kind": "skin", "bone": "wing_left_mem_wrist", "rest": [21.4, 13.7, 5], "soar": [21.2, 14.2, 7.8]},
+    {"kind": "skin", "bone": "wing_left_mem_elbow", "rest": [15.5, 17.5, 4.8], "soar": [15.3, 17.9, 6.5]}
+  ]
+}

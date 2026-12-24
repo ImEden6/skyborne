@@ -1,0 +1,32 @@
+{
+  "trail": {
+    "size": 0.09,
+    "end_scale": 2.6,
+    "lifetime": 24,
+    "gravity": -0.04,
+    "drag": 0.92,
+    "speed": 0.015,
+    "opacity": 0.65,
+    "fade_out": 0.7,
+    "frames": 4
+  },
+  "spark": {
+    "size": 0.1,
+    "end_scale": 0.7,
+    "lifetime": 14,
+    "gravity": 0.6,
+    "drag": 0.96,
+    "speed": 0.12,
+    "fade_out": 0.05,
+    "glow": 15,
+    "frames": 3
+  },
+  "spots": [
+    {"kind": "lead", "bone": "wing_left_vane1", "rest": [41, 24.8, 2.6], "soar": [41.1, 23.5, 8]},
+    {"kind": "tip", "bone": "wing_left_vane2", "rest": [38.1, 15.5, 2.9], "soar": [38.1, 14.2, 7.8]},
+    {"kind": "skin", "bone": "wing_left_vane3", "rest": [30.8, 9.4, 3.2], "soar": [30.7, 8.3, 7]},
+    {"kind": "skin", "bone": "wing_left_vane4", "rest": [22.1, 7.9, 3.6], "soar": [22.1, 6.9, 5.9]},
+    {"kind": "skin", "bone": "wing_left_vane5", "rest": [15.9, 8.6, 4.2], "soar": [15, 7.9, 5.5]},
+    {"kind": "skin", "bone": "wing_left_vane6", "rest": [7.7, 8.2, 4.8], "soar": [7, 8, 5.2]}
+  ]
+}

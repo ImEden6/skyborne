@@ -28,6 +28,7 @@ public class SkyborneWingsClient {
         bus.addListener(this::gui);
         bus.addListener(this::layers);
         bus.addListener(WingParticle::register);
+        bus.addListener(WingTrails::register);
     }
 
     private void setup(FMLClientSetupEvent event) {

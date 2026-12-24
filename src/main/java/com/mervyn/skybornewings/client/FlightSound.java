@@ -27,7 +27,7 @@ public class FlightSound extends AbstractTickableSoundInstance {
 
     @Override
     public void tick() {
-        if (player.isRemoved() || !player.isFallFlying() || WingsItem.worn(player).filter(WingsItem::usable).isEmpty()) {
+        if (player.isRemoved() || !player.isFallFlying() || WingsItem.wet(player) || WingsItem.worn(player).filter(WingsItem::usable).isEmpty()) {
             stop();
             return;
         }

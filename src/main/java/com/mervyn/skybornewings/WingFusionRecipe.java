@@ -49,7 +49,7 @@ public class WingFusionRecipe extends CustomRecipe {
             out.set(SkyborneWings.CUSTOMIZATION, new WingCustomization(old.chimera(), !old.oneWinged()));
         } else {
             WingStyle other = ((WingsItem) wings.get(1).getItem()).style;
-            out.set(SkyborneWings.CUSTOMIZATION, new WingCustomization(Optional.of(other.key), old.oneWinged()));
+            out.set(SkyborneWings.CUSTOMIZATION, new WingCustomization(Optional.of(other.key), false));
         }
         return out;
     }

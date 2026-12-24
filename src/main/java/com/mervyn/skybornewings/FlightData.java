@@ -7,6 +7,8 @@ public class FlightData {
     public float stamina = MAX_STAMINA;
     public int cooldown;
     public int flapTicks;
+    public int flaps;
+    public int flown;
     public float hoverBlend;
     public float airspeed;
     public float icarusHeat;
@@ -17,14 +19,16 @@ public class FlightData {
     }
 
     public void flap() {
-        stamina -= SkyborneWingsConfig.FLAP_COST.get().floatValue();
+        stamina = Math.max(0, stamina - SkyborneWingsConfig.FLAP_COST.get().floatValue());
         cooldown = SkyborneWingsConfig.FLAP_COOLDOWN.get();
         flapTicks = FLAP_ANIM;
+        flaps++;
     }
 
     public void carry(FlightData from) {
         stamina = from.stamina;
         cooldown = from.cooldown;
+        flown = from.flown;
     }
 
     public void tick(boolean flying, float regenBonus) {
