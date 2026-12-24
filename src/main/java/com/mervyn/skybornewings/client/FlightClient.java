@@ -4,6 +4,7 @@ import com.mervyn.skybornewings.FlapPayload;
 import com.mervyn.skybornewings.FlightData;
 import com.mervyn.skybornewings.SkyborneWings;
 import com.mervyn.skybornewings.SkyborneWingsConfig;
+import com.mervyn.skybornewings.SoundKind;
 import com.mervyn.skybornewings.WingStyle;
 import com.mervyn.skybornewings.WingsItem;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -117,12 +118,12 @@ public class FlightClient {
     }
 
     private static void loopSounds(Minecraft mc, LocalPlayer player, WingStyle style) {
-        wind = loop(mc, wind, player, style, "wind");
-        hum = loop(mc, hum, player, style, "hum");
-        if (player.getData(SkyborneWings.FLIGHT).hoverBlend > 0.01f) hover = loop(mc, hover, player, style, "hover");
+        wind = loop(mc, wind, player, style, SoundKind.WIND);
+        hum = loop(mc, hum, player, style, SoundKind.HUM);
+        if (player.getData(SkyborneWings.FLIGHT).hoverBlend > 0.01f) hover = loop(mc, hover, player, style, SoundKind.HOVER);
     }
 
-    private static FlightSound loop(Minecraft mc, FlightSound sound, LocalPlayer player, WingStyle style, String kind) {
+    private static FlightSound loop(Minecraft mc, FlightSound sound, LocalPlayer player, WingStyle style, SoundKind kind) {
         if (mc.options.getSoundSourceVolume(SoundSource.MASTER) <= 0 || mc.options.getSoundSourceVolume(SoundSource.PLAYERS) <= 0) {
             if (sound != null) mc.getSoundManager().stop(sound);
             return null;
@@ -166,12 +167,10 @@ public class FlightClient {
 
     private static void volume(PlayLevelSoundEvent event) {
         if (!event.getLevel().isClientSide() || event.getSound() == null) return;
-        ResourceLocation sound = event.getSound().value().getLocation();
-        if (!sound.getNamespace().equals(SkyborneWings.MODID)) return;
-        String path = sound.getPath();
-        if (path.endsWith("_flap") || path.endsWith("_burst")) {
+        SoundKind kind = SkyborneWings.kindOf(event.getSound().value());
+        if (kind == SoundKind.FLAP || kind == SoundKind.BURST) {
             event.setNewVolume(event.getNewVolume() * SkyborneWingsConfig.FLAP_VOLUME.get().floatValue());
-        } else if (path.endsWith("_deploy")) {
+        } else if (kind == SoundKind.DEPLOY) {
             event.setNewVolume(event.getNewVolume() * SkyborneWingsConfig.EQUIP_VOLUME.get().floatValue());
         }
     }

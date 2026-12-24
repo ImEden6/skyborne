@@ -51,7 +51,7 @@ The feathers above your hunger bar are your stamina. It comes back slowly in the
 
 Wings lose 1 durability per second of flight, about 7 minutes from new. At 1 durability they won't fly until you repair them, but they never break. They take Unbreaking and Mending. Servers can change the wear rate or turn durability loss off.
 
-Don't stay above Y 200 in the Overworld in daylight. After about 10 seconds the wings overheat, lose durability and set you on fire. Dragon and Phoenix wings won't burn you, but they still take the damage.
+Don't stay above Y 200 in the Overworld in daylight. After about 10 seconds the wings overheat, lose durability and set you on fire. Dragon and Phoenix wings won't burn you, but they still take the damage. To make wings overheat in other dimensions, add their dimension types to the `skyborne_wings:overheats` tag in a data pack.
 
 The more you fly a pair, the faster stamina comes back with it. The mood in the tooltip shows how far along it is.
 

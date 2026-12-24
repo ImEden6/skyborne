@@ -49,7 +49,7 @@ public class WingRenderer extends GeoArmorRenderer<WingsItem> {
         dyeable = SkyborneWings.id(base + "_dyeable.png");
         glow = SkyborneWings.id(base + "_glowmask.png");
         addRenderLayer(new DyeLayer(this));
-        if (style == WingStyle.PHOENIX) addRenderLayer(new EmberLayer(this, SkyborneWings.id(base + "_ember.png")));
+        if (style.embers) addRenderLayer(new EmberLayer(this, SkyborneWings.id(base + "_ember.png")));
         addRenderLayer(new GlowLayer(this, glow, 1f));
     }
 

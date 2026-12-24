@@ -1,5 +1,7 @@
 package com.mervyn.skybornewings;
 
+import com.google.common.collect.HashBasedTable;
+import com.google.common.collect.Table;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.cauldron.CauldronInteraction;
@@ -48,19 +50,21 @@ public class SkyborneWings {
     static final DeferredRegister<RecipeSerializer<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_SERIALIZER, MODID);
 
     public static final Map<WingStyle, DeferredItem<WingsItem>> WINGS = new EnumMap<>(WingStyle.class);
-    private static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> SOUND_MAP = new HashMap<>();
-    private static final Map<String, DeferredHolder<ParticleType<?>, SimpleParticleType>> PARTICLE_MAP = new HashMap<>();
+    private static final Table<WingStyle, SoundKind, DeferredHolder<SoundEvent, SoundEvent>> SOUND_TABLE = HashBasedTable.create();
+    private static final Map<ResourceLocation, SoundKind> SOUND_KINDS = new HashMap<>();
+    private static final Table<WingStyle, ParticleKind, DeferredHolder<ParticleType<?>, SimpleParticleType>> PARTICLE_TABLE = HashBasedTable.create();
 
     static {
         for (WingStyle style : WingStyle.values()) {
             WINGS.put(style, ITEMS.register(style.itemId(), () -> new WingsItem(style)));
-            for (String kind : new String[]{"flap", "burst", "deploy", "hum", "wind", "hover"}) {
-                String name = style.key + "_" + kind;
-                SOUND_MAP.put(name, SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(id(name))));
+            for (SoundKind kind : SoundKind.values()) {
+                String name = style.key + "_" + kind.key;
+                SOUND_TABLE.put(style, kind, SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(id(name))));
+                SOUND_KINDS.put(id(name), kind);
             }
-            for (String kind : new String[]{"trail", "spark"}) {
-                String name = style.key + "_" + kind;
-                PARTICLE_MAP.put(name, PARTICLES.register(name, () -> new SimpleParticleType(false)));
+            for (ParticleKind kind : ParticleKind.values()) {
+                String name = style.key + "_" + kind.key;
+                PARTICLE_TABLE.put(style, kind, PARTICLES.register(name, () -> new SimpleParticleType(false)));
             }
         }
     }
@@ -119,11 +123,15 @@ public class SkyborneWings {
         return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 
-    public static SoundEvent sound(WingStyle style, String kind) {
-        return SOUND_MAP.get(style.key + "_" + kind).get();
+    public static SoundEvent sound(WingStyle style, SoundKind kind) {
+        return SOUND_TABLE.get(style, kind).get();
     }
 
-    public static SimpleParticleType particle(WingStyle style, String kind) {
-        return PARTICLE_MAP.get(style.key + "_" + kind).get();
+    public static SoundKind kindOf(SoundEvent sound) {
+        return SOUND_KINDS.get(sound.getLocation());
+    }
+
+    public static SimpleParticleType particle(WingStyle style, ParticleKind kind) {
+        return PARTICLE_TABLE.get(style, kind).get();
     }
 }

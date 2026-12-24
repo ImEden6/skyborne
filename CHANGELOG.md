@@ -14,6 +14,8 @@
 - short flights count towards wear and bond now
 - with wingspanBlocks set, each half of a mixed pair is sized properly, trails too
 - the flap animation plays on every flap when the cooldown is short
+- dragon and phoenix wings say they're fireproof in the tooltip
+- packs can pick which dimensions wings overheat in, with the `skyborne_wings:overheats` dimension type tag
 
 ## 1.1.0 - 2026-12-24
 

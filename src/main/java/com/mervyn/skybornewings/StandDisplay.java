@@ -26,7 +26,7 @@ public class StandDisplay {
         if (held.getItem() instanceof WingsItem wings) {
             if (server) {
                 swap(player, event.getHand(), stand, held, worn);
-                stand.level().playSound(null, stand.blockPosition(), SkyborneWings.sound(wings.style, "deploy"), SoundSource.PLAYERS, 1, 1);
+                stand.level().playSound(null, stand.blockPosition(), SkyborneWings.sound(wings.style, SoundKind.DEPLOY), SoundSource.PLAYERS, 1, 1);
             }
         } else if (!held.isEmpty() || worn.isEmpty() || event.getHand() != InteractionHand.MAIN_HAND) {
             return;

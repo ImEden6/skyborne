@@ -1,5 +1,6 @@
 package com.mervyn.skybornewings.client;
 
+import com.mervyn.skybornewings.ParticleKind;
 import com.mervyn.skybornewings.SkyborneWings;
 import com.mervyn.skybornewings.SkyborneWingsConfig;
 import com.mervyn.skybornewings.WingCustomization;
@@ -70,7 +71,11 @@ public class WingTrails {
         }
     }
 
-    record Spot(WingStyle style, Kind kind, String bone, Vector3f rest, Vector3f soar) {
+    enum Side {
+        LEFT, RIGHT
+    }
+
+    record Spot(WingStyle style, Side side, Kind kind, String bone, Vector3f rest, Vector3f soar) {
     }
 
     record Point(Kind kind, String bone, Vector3f rest, Vector3f soar) {
@@ -90,6 +95,10 @@ public class WingTrails {
                 Codec.BOOL.optionalFieldOf("burst_ignores_density", false).forGetter(Trail::burstIgnoresDensity),
                 Point.CODEC.listOf().fieldOf("spots").forGetter(Trail::spots)
         ).apply(i, Trail::new));
+
+        WingParticle.Look look(ParticleKind kind) {
+            return kind == ParticleKind.TRAIL ? trail : spark;
+        }
     }
 
     static void register(RegisterClientReloadListenersEvent event) {
@@ -125,8 +134,8 @@ public class WingTrails {
         List<Spot> spots = new ArrayList<>();
         for (Point p : points) {
             Vector3f rest = p.rest, soar = p.soar;
-            spots.add(new Spot(style, p.kind, p.bone, new Vector3f(-rest.x, rest.y, rest.z).div(16), new Vector3f(-soar.x, soar.y, soar.z).div(16)));
-            spots.add(new Spot(style, p.kind, p.bone.replace("left", "right"), new Vector3f(rest).div(16), new Vector3f(soar).div(16)));
+            spots.add(new Spot(style, Side.LEFT, p.kind, p.bone, new Vector3f(-rest.x, rest.y, rest.z).div(16), new Vector3f(-soar.x, soar.y, soar.z).div(16)));
+            spots.add(new Spot(style, Side.RIGHT, p.kind, p.bone.replace("left", "right"), new Vector3f(rest).div(16), new Vector3f(soar).div(16)));
         }
         return spots;
     }
@@ -163,11 +172,11 @@ public class WingTrails {
             body.scale(scale);
             offsets.clear();
             for (Spot s : of(wings.style)) {
-                if (s.bone.contains("left")) offsets.put(s, place(body, s));
+                if (s.side == Side.LEFT) offsets.put(s, place(body, s));
             }
             if (custom.oneWinged()) return;
             for (Spot s : of(custom.chimeraStyle().orElse(wings.style))) {
-                if (s.bone.contains("right")) offsets.put(s, place(body, s));
+                if (s.side == Side.RIGHT) offsets.put(s, place(body, s));
             }
         }
     }
@@ -237,10 +246,10 @@ public class WingTrails {
         int flap = p.getData(SkyborneWings.FLIGHT).flapTicks;
         if (flap > f.flap) {
             Vec3 push = motion.scale(0.3).add(0, -0.05, 0);
-            scatter(mc, f, body, all, true, BURST_TRAILS * density, push, 0.1);
+            scatter(mc, f, body, all, ParticleKind.TRAIL, BURST_TRAILS * density, push, 0.1);
             Trail own = TRAILS.get(wings.style);
             double burst = own == null ? BURST_SPARKS : own.burstSparks;
-            scatter(mc, f, body, all, false, own != null && own.burstIgnoresDensity ? burst : burst * density, push, 0.1);
+            scatter(mc, f, body, all, ParticleKind.SPARK, own != null && own.burstIgnoresDensity ? burst : burst * density, push, 0.1);
         }
         f.flap = flap;
 
@@ -249,14 +258,14 @@ public class WingTrails {
         if (!hover && speed < MIN_SPEED) return;
         double sparks = hover ? 0.2 : dive && speed > FAST_DIVE ? 0.9 : 0.08;
         Vec3 push = hover ? new Vec3(0, -0.12, 0) : Vec3.ZERO;
-        scatter(mc, f, body, all, false, sparks * density, push, 0);
+        scatter(mc, f, body, all, ParticleKind.SPARK, sparks * density, push, 0);
         List<Spot> tips = all.stream().filter(s -> s.kind == Kind.LEAD || s.kind == Kind.TIP && !dive).toList();
         if (hover) {
-            String side = f.turn % 2 == 0 ? "left" : "right";
-            List<Spot> near = tips.stream().filter(s -> s.bone.contains(side)).toList();
+            Side side = f.turn % 2 == 0 ? Side.LEFT : Side.RIGHT;
+            List<Spot> near = tips.stream().filter(s -> s.side == side).toList();
             int n = Mth.floor(HOVER_TRAILS * density + mc.level.random.nextFloat());
             for (int i = 0; i < n; i++) {
-                if (!near.isEmpty()) drop(mc, f, body, near.get((f.turn / 2 + i) % near.size()), true, 1, push, 0);
+                if (!near.isEmpty()) drop(mc, f, body, near.get((f.turn / 2 + i) % near.size()), ParticleKind.TRAIL, 1, push, 0);
             }
             if (n > 0) f.turn++;
         } else {
@@ -280,31 +289,30 @@ public class WingTrails {
             double jitter = TRAILS.get(s.style).trail.gapJitter();
             for (int k = 1; k <= start + step; k++) {
                 double t = (k - start + jitter * (mc.level.random.nextDouble() * 2 - 1)) / step;
-                drop(mc, f, body, s, true, Mth.clamp(t, 0, 1), Vec3.ZERO, 0);
+                drop(mc, f, body, s, ParticleKind.TRAIL, Mth.clamp(t, 0, 1), Vec3.ZERO, 0);
             }
             f.carried.put(s, Mth.frac(start + step));
         }
     }
 
-    private static void scatter(Minecraft mc, Flyer f, Vec3 body, List<Spot> spots, boolean trail, double count, Vec3 push, double out) {
+    private static void scatter(Minecraft mc, Flyer f, Vec3 body, List<Spot> spots, ParticleKind kind, double count, Vec3 push, double out) {
         RandomSource random = mc.level.random;
         int n = Mth.floor(count + random.nextFloat());
         for (int i = 0; i < n && !spots.isEmpty(); i++) {
-            Spot s = spots.get(trail ? (ticks + i) % spots.size() : random.nextInt(spots.size()));
-            drop(mc, f, body, s, trail, (i + random.nextFloat()) / n, push, out);
+            Spot s = spots.get(kind == ParticleKind.TRAIL ? (ticks + i) % spots.size() : random.nextInt(spots.size()));
+            drop(mc, f, body, s, kind, (i + random.nextFloat()) / n, push, out);
         }
     }
 
-    private static void drop(Minecraft mc, Flyer f, Vec3 body, Spot s, boolean trail, double t, Vec3 push, double out) {
+    private static void drop(Minecraft mc, Flyer f, Vec3 body, Spot s, ParticleKind kind, double t, Vec3 push, double out) {
         RandomSource random = mc.level.random;
         Vec3 end = f.now.get(s);
         Vec3 at = f.before.getOrDefault(s, end).lerp(end, t);
         if (mc.options.getCameraType().isFirstPerson() && inFace(mc.getCameraEntity(), at)) return;
-        Trail file = TRAILS.get(s.style);
-        double kick = (trail ? file.trail : file.spark).speed();
+        double kick = TRAILS.get(s.style).look(kind).speed();
         Vec3 v = push.add(new Vec3(random.nextGaussian(), random.nextGaussian(), random.nextGaussian()).normalize().scale(kick));
         if (out > 0) v = v.add(end.subtract(body).normalize().scale(out + kick));
-        mc.particleEngine.createParticle(SkyborneWings.particle(s.style, trail ? "trail" : "spark"), at.x, at.y, at.z, v.x, v.y, v.z);
+        mc.particleEngine.createParticle(SkyborneWings.particle(s.style, kind), at.x, at.y, at.z, v.x, v.y, v.z);
     }
 
     private static boolean inFace(Entity camera, Vec3 at) {

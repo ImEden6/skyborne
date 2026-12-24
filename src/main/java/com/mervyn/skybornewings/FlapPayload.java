@@ -27,10 +27,10 @@ public record FlapPayload(boolean burst) implements CustomPacketPayload {
             data.flap();
             WingStyle style = ((WingsItem) stack.getItem()).style;
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SkyborneWings.sound(style, "flap"), SoundSource.PLAYERS, 0.9f, 0.9f + player.getRandom().nextFloat() * 0.2f);
+                    SkyborneWings.sound(style, SoundKind.FLAP), SoundSource.PLAYERS, 0.9f, 0.9f + player.getRandom().nextFloat() * 0.2f);
             if (payload.burst) {
                 player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-                        SkyborneWings.sound(style, "burst"), SoundSource.PLAYERS, 0.9f, 0.9f + player.getRandom().nextFloat() * 0.2f);
+                        SkyborneWings.sound(style, SoundKind.BURST), SoundSource.PLAYERS, 0.9f, 0.9f + player.getRandom().nextFloat() * 0.2f);
             }
             PacketDistributor.sendToPlayersTrackingEntity(player, new FlappedPayload(player.getId()));
         });

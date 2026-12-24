@@ -3,6 +3,7 @@
   "curios.identifier.back": "Back",
   "skyborne_wings.tooltip.wingspan": "Wingspan: %s blocks",
   "skyborne_wings.tooltip.repair": "Repair with %s",
+  "skyborne_wings.tooltip.fireproof": "Fireproof",
   "skyborne_wings.tooltip.broken": "Too worn to fly",
   "skyborne_wings.tooltip.custom.one_winged": "One-winged",
   "skyborne_wings.tooltip.custom.chimera": "Chimera: %s + %s",

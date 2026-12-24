@@ -1,5 +1,6 @@
 package com.mervyn.skybornewings.client;
 
+import com.mervyn.skybornewings.ParticleKind;
 import com.mervyn.skybornewings.SkyborneWings;
 import com.mervyn.skybornewings.WingStyle;
 import com.mojang.serialization.Codec;
@@ -70,14 +71,12 @@ public class WingParticle extends TextureSheetParticle {
 
     static void register(RegisterParticleProvidersEvent event) {
         for (WingStyle style : WingStyle.values()) {
-            event.registerSpriteSet(SkyborneWings.particle(style, "trail"), sprites -> (type, level, x, y, z, xd, yd, zd) -> {
-                WingTrails.Trail file = WingTrails.TRAILS.get(style);
-                return file == null ? null : new WingParticle(file.trail(), sprites, level, x, y, z, xd, yd, zd);
-            });
-            event.registerSpriteSet(SkyborneWings.particle(style, "spark"), sprites -> (type, level, x, y, z, xd, yd, zd) -> {
-                WingTrails.Trail file = WingTrails.TRAILS.get(style);
-                return file == null ? null : new WingParticle(file.spark(), sprites, level, x, y, z, xd, yd, zd);
-            });
+            for (ParticleKind kind : ParticleKind.values()) {
+                event.registerSpriteSet(SkyborneWings.particle(style, kind), sprites -> (type, level, x, y, z, xd, yd, zd) -> {
+                    WingTrails.Trail file = WingTrails.TRAILS.get(style);
+                    return file == null ? null : new WingParticle(file.look(kind), sprites, level, x, y, z, xd, yd, zd);
+                });
+            }
         }
     }
 

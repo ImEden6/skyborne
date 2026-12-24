@@ -5,10 +5,12 @@ import com.google.common.collect.Multimap;
 import com.illusivesoulworks.caelus.api.CaelusApi;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -19,7 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.dimension.DimensionType;
 import net.neoforged.neoforge.network.PacketDistributor;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -41,6 +43,7 @@ import java.util.Optional;
 
 public class WingsItem extends Item implements GeoItem, ICurioItem {
     private static final float HOVER_THRESHOLD = 0.42f;
+    private static final TagKey<DimensionType> OVERHEATS = TagKey.create(Registries.DIMENSION_TYPE, SkyborneWings.id("overheats"));
 
     private static final RawAnimation FOLDED = RawAnimation.begin().thenLoop("idle_folded");
     private static final RawAnimation SOAR = RawAnimation.begin().thenLoop("soar_glide");
@@ -58,8 +61,8 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
     }
 
     private static Properties properties(WingStyle style) {
-        Properties p = new Properties().stacksTo(1).durability(432).rarity(Rarity.UNCOMMON);
-        return style.fireproof() ? p.fireResistant() : p;
+        Properties p = new Properties().stacksTo(1).durability(SkyborneWingsConfig.DURABILITY.getDefault()).rarity(Rarity.UNCOMMON);
+        return style.fireproof ? p.fireResistant() : p;
     }
 
     public static Optional<ItemStack> worn(LivingEntity entity) {
@@ -126,13 +129,13 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
 
     @Override
     public ICurio.SoundInfo getEquipSound(SlotContext ctx, ItemStack stack) {
-        return new ICurio.SoundInfo(SkyborneWings.sound(style, "deploy"), 1f, 1f);
+        return new ICurio.SoundInfo(SkyborneWings.sound(style, SoundKind.DEPLOY), 1f, 1f);
     }
 
     @Override
     public void onEquipFromUse(SlotContext ctx, ItemStack stack) {
         LivingEntity entity = ctx.entity();
-        entity.level().playSound(null, entity.blockPosition(), SkyborneWings.sound(style, "deploy"), entity.getSoundSource(), 1f, 1f);
+        entity.level().playSound(null, entity.blockPosition(), SkyborneWings.sound(style, SoundKind.DEPLOY), entity.getSoundSource(), 1f, 1f);
     }
 
     @Override
@@ -158,14 +161,14 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
         if (data.flown % 200 == 0 && bond < 1000) {
             stack.set(SkyborneWings.BOND, bond + 1);
         }
-        boolean sunlit = SkyborneWingsConfig.OVERHEATING.get() && level.dimension() == Level.OVERWORLD && level.isDay()
+        boolean sunlit = SkyborneWingsConfig.OVERHEATING.get() && level.dimensionTypeRegistration().is(OVERHEATS) && level.isDay()
                 && player.getY() > SkyborneWingsConfig.OVERHEAT_HEIGHT.get()
                 && level.canSeeSky(player.blockPosition());
         data.icarusHeat = sunlit ? data.icarusHeat + 0.5f : Math.max(0, data.icarusHeat - 1);
         if (data.icarusHeat >= 100) {
             data.icarusHeat = 60;
             player.displayClientMessage(Component.translatable("skyborne_wings.message.icarus").withStyle(ChatFormatting.GOLD), true);
-            if (!style.fireproof()) player.igniteForSeconds(2);
+            if (!style.fireproof) player.igniteForSeconds(2);
             int damage = Math.min(SkyborneWingsConfig.OVERHEAT_DAMAGE.get(), stack.getMaxDamage() - 1 - stack.getDamageValue());
             if (durabilityLoss() && damage > 0) {
                 stack.hurtAndBreak(damage, level, player, item -> CuriosApi.broadcastCurioBreakEvent(ctx));
@@ -177,6 +180,7 @@ public class WingsItem extends Item implements GeoItem, ICurioItem {
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("skyborne_wings.tooltip.wingspan", String.format("%.1f", span())).withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable("skyborne_wings.tooltip.repair", style.repair.get().getDescription()).withStyle(ChatFormatting.DARK_GRAY));
+        if (style.fireproof) lines.add(Component.translatable("skyborne_wings.tooltip.fireproof").withStyle(ChatFormatting.DARK_GRAY));
         WingCustomization custom = stack.getOrDefault(SkyborneWings.CUSTOMIZATION, WingCustomization.NONE);
         if (custom.oneWinged()) {
             lines.add(Component.translatable("skyborne_wings.tooltip.custom.one_winged").withStyle(ChatFormatting.LIGHT_PURPLE));
