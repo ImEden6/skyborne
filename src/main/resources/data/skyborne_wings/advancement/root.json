@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "skyborne_wings:angelic_wings"
+    },
+    "title": {
+      "translate": "advancements.skyborne_wings.root.title"
+    },
+    "description": {
+      "translate": "advancements.skyborne_wings.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
+  },
+  "criteria": {
+    "wings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#skyborne_wings:wings"
+          }
+        ]
+      }
+    }
+  }
+}

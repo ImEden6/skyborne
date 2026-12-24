@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "skyborne:item/void_wings_dyeable",
-    "layer1": "skyborne:item/void_wings_frame"
-  }
-}

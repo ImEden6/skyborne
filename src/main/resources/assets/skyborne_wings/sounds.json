@@ -1,0 +1,824 @@
+{
+  "aether_flap": {
+    "subtitle": "subtitles.skyborne_wings.aether_flap",
+    "sounds": [
+      "skyborne_wings:aether_flap",
+      "skyborne_wings:aether_flap2",
+      "skyborne_wings:aether_flap3"
+    ]
+  },
+  "aether_burst": {
+    "subtitle": "subtitles.skyborne_wings.aether_burst",
+    "sounds": [
+      "skyborne_wings:aether_burst",
+      "skyborne_wings:aether_burst2",
+      "skyborne_wings:aether_burst3"
+    ]
+  },
+  "aether_deploy": {
+    "subtitle": "subtitles.skyborne_wings.aether_deploy",
+    "sounds": [
+      "skyborne_wings:aether_deploy",
+      "skyborne_wings:aether_deploy2",
+      "skyborne_wings:aether_deploy3"
+    ]
+  },
+  "aether_hum": {
+    "subtitle": "subtitles.skyborne_wings.aether_hum",
+    "sounds": [
+      "skyborne_wings:aether_hum"
+    ]
+  },
+  "aether_wind": {
+    "subtitle": "subtitles.skyborne_wings.aether_wind",
+    "sounds": [
+      "skyborne_wings:aether_wind"
+    ]
+  },
+  "aether_hover": {
+    "subtitle": "subtitles.skyborne_wings.aether_hover",
+    "sounds": [
+      "skyborne_wings:aether_hover"
+    ]
+  },
+  "angelic_flap": {
+    "subtitle": "subtitles.skyborne_wings.angelic_flap",
+    "sounds": [
+      "skyborne_wings:angelic_flap",
+      "skyborne_wings:angelic_flap2",
+      "skyborne_wings:angelic_flap3"
+    ]
+  },
+  "angelic_burst": {
+    "subtitle": "subtitles.skyborne_wings.angelic_burst",
+    "sounds": [
+      "skyborne_wings:angelic_burst",
+      "skyborne_wings:angelic_burst2",
+      "skyborne_wings:angelic_burst3"
+    ]
+  },
+  "angelic_deploy": {
+    "subtitle": "subtitles.skyborne_wings.angelic_deploy",
+    "sounds": [
+      "skyborne_wings:angelic_deploy",
+      "skyborne_wings:angelic_deploy2",
+      "skyborne_wings:angelic_deploy3"
+    ]
+  },
+  "angelic_hum": {
+    "subtitle": "subtitles.skyborne_wings.angelic_hum",
+    "sounds": [
+      "skyborne_wings:angelic_hum"
+    ]
+  },
+  "angelic_wind": {
+    "subtitle": "subtitles.skyborne_wings.angelic_wind",
+    "sounds": [
+      "skyborne_wings:angelic_wind"
+    ]
+  },
+  "angelic_hover": {
+    "subtitle": "subtitles.skyborne_wings.angelic_hover",
+    "sounds": [
+      "skyborne_wings:angelic_hover"
+    ]
+  },
+  "fae_flap": {
+    "subtitle": "subtitles.skyborne_wings.fae_flap",
+    "sounds": [
+      "skyborne_wings:fae_flap",
+      "skyborne_wings:fae_flap2",
+      "skyborne_wings:fae_flap3"
+    ]
+  },
+  "fae_burst": {
+    "subtitle": "subtitles.skyborne_wings.fae_burst",
+    "sounds": [
+      "skyborne_wings:fae_burst",
+      "skyborne_wings:fae_burst2",
+      "skyborne_wings:fae_burst3"
+    ]
+  },
+  "fae_deploy": {
+    "subtitle": "subtitles.skyborne_wings.fae_deploy",
+    "sounds": [
+      "skyborne_wings:fae_deploy",
+      "skyborne_wings:fae_deploy2",
+      "skyborne_wings:fae_deploy3"
+    ]
+  },
+  "fae_hum": {
+    "subtitle": "subtitles.skyborne_wings.fae_hum",
+    "sounds": [
+      "skyborne_wings:fae_hum"
+    ]
+  },
+  "fae_wind": {
+    "subtitle": "subtitles.skyborne_wings.fae_wind",
+    "sounds": [
+      "skyborne_wings:fae_wind"
+    ]
+  },
+  "fae_hover": {
+    "subtitle": "subtitles.skyborne_wings.fae_hover",
+    "sounds": [
+      "skyborne_wings:fae_hover"
+    ]
+  },
+  "dragon_flap": {
+    "subtitle": "subtitles.skyborne_wings.dragon_flap",
+    "sounds": [
+      "skyborne_wings:dragon_flap",
+      "skyborne_wings:dragon_flap2",
+      "skyborne_wings:dragon_flap3"
+    ]
+  },
+  "dragon_burst": {
+    "subtitle": "subtitles.skyborne_wings.dragon_burst",
+    "sounds": [
+      "skyborne_wings:dragon_burst",
+      "skyborne_wings:dragon_burst2",
+      "skyborne_wings:dragon_burst3"
+    ]
+  },
+  "dragon_deploy": {
+    "subtitle": "subtitles.skyborne_wings.dragon_deploy",
+    "sounds": [
+      "skyborne_wings:dragon_deploy",
+      "skyborne_wings:dragon_deploy2",
+      "skyborne_wings:dragon_deploy3"
+    ]
+  },
+  "dragon_hum": {
+    "subtitle": "subtitles.skyborne_wings.dragon_hum",
+    "sounds": [
+      "skyborne_wings:dragon_hum"
+    ]
+  },
+  "dragon_wind": {
+    "subtitle": "subtitles.skyborne_wings.dragon_wind",
+    "sounds": [
+      "skyborne_wings:dragon_wind"
+    ]
+  },
+  "dragon_hover": {
+    "subtitle": "subtitles.skyborne_wings.dragon_hover",
+    "sounds": [
+      "skyborne_wings:dragon_hover"
+    ]
+  },
+  "phoenix_flap": {
+    "subtitle": "subtitles.skyborne_wings.phoenix_flap",
+    "sounds": [
+      "skyborne_wings:phoenix_flap",
+      "skyborne_wings:phoenix_flap2",
+      "skyborne_wings:phoenix_flap3"
+    ]
+  },
+  "phoenix_burst": {
+    "subtitle": "subtitles.skyborne_wings.phoenix_burst",
+    "sounds": [
+      "skyborne_wings:phoenix_burst",
+      "skyborne_wings:phoenix_burst2",
+      "skyborne_wings:phoenix_burst3"
+    ]
+  },
+  "phoenix_deploy": {
+    "subtitle": "subtitles.skyborne_wings.phoenix_deploy",
+    "sounds": [
+      "skyborne_wings:phoenix_deploy",
+      "skyborne_wings:phoenix_deploy2",
+      "skyborne_wings:phoenix_deploy3"
+    ]
+  },
+  "phoenix_hum": {
+    "subtitle": "subtitles.skyborne_wings.phoenix_hum",
+    "sounds": [
+      "skyborne_wings:phoenix_hum"
+    ]
+  },
+  "phoenix_wind": {
+    "subtitle": "subtitles.skyborne_wings.phoenix_wind",
+    "sounds": [
+      "skyborne_wings:phoenix_wind"
+    ]
+  },
+  "phoenix_hover": {
+    "subtitle": "subtitles.skyborne_wings.phoenix_hover",
+    "sounds": [
+      "skyborne_wings:phoenix_hover"
+    ]
+  },
+  "void_flap": {
+    "subtitle": "subtitles.skyborne_wings.void_flap",
+    "sounds": [
+      "skyborne_wings:void_flap",
+      "skyborne_wings:void_flap2",
+      "skyborne_wings:void_flap3"
+    ]
+  },
+  "void_burst": {
+    "subtitle": "subtitles.skyborne_wings.void_burst",
+    "sounds": [
+      "skyborne_wings:void_burst",
+      "skyborne_wings:void_burst2",
+      "skyborne_wings:void_burst3"
+    ]
+  },
+  "void_deploy": {
+    "subtitle": "subtitles.skyborne_wings.void_deploy",
+    "sounds": [
+      "skyborne_wings:void_deploy",
+      "skyborne_wings:void_deploy2",
+      "skyborne_wings:void_deploy3"
+    ]
+  },
+  "void_hum": {
+    "subtitle": "subtitles.skyborne_wings.void_hum",
+    "sounds": [
+      "skyborne_wings:void_hum"
+    ]
+  },
+  "void_wind": {
+    "subtitle": "subtitles.skyborne_wings.void_wind",
+    "sounds": [
+      "skyborne_wings:void_wind"
+    ]
+  },
+  "void_hover": {
+    "subtitle": "subtitles.skyborne_wings.void_hover",
+    "sounds": [
+      "skyborne_wings:void_hover"
+    ]
+  },
+  "skeletal_flap": {
+    "subtitle": "subtitles.skyborne_wings.skeletal_flap",
+    "sounds": [
+      "skyborne_wings:skeletal_flap",
+      "skyborne_wings:skeletal_flap2",
+      "skyborne_wings:skeletal_flap3"
+    ]
+  },
+  "skeletal_burst": {
+    "subtitle": "subtitles.skyborne_wings.skeletal_burst",
+    "sounds": [
+      "skyborne_wings:skeletal_burst",
+      "skyborne_wings:skeletal_burst2",
+      "skyborne_wings:skeletal_burst3"
+    ]
+  },
+  "skeletal_deploy": {
+    "subtitle": "subtitles.skyborne_wings.skeletal_deploy",
+    "sounds": [
+      "skyborne_wings:skeletal_deploy",
+      "skyborne_wings:skeletal_deploy2",
+      "skyborne_wings:skeletal_deploy3"
+    ]
+  },
+  "skeletal_hum": {
+    "subtitle": "subtitles.skyborne_wings.skeletal_hum",
+    "sounds": [
+      "skyborne_wings:skeletal_hum"
+    ]
+  },
+  "skeletal_wind": {
+    "subtitle": "subtitles.skyborne_wings.skeletal_wind",
+    "sounds": [
+      "skyborne_wings:skeletal_wind"
+    ]
+  },
+  "skeletal_hover": {
+    "subtitle": "subtitles.skyborne_wings.skeletal_hover",
+    "sounds": [
+      "skyborne_wings:skeletal_hover"
+    ]
+  },
+  "cyber_flap": {
+    "subtitle": "subtitles.skyborne_wings.cyber_flap",
+    "sounds": [
+      "skyborne_wings:cyber_flap",
+      "skyborne_wings:cyber_flap2",
+      "skyborne_wings:cyber_flap3"
+    ]
+  },
+  "cyber_burst": {
+    "subtitle": "subtitles.skyborne_wings.cyber_burst",
+    "sounds": [
+      "skyborne_wings:cyber_burst",
+      "skyborne_wings:cyber_burst2",
+      "skyborne_wings:cyber_burst3"
+    ]
+  },
+  "cyber_deploy": {
+    "subtitle": "subtitles.skyborne_wings.cyber_deploy",
+    "sounds": [
+      "skyborne_wings:cyber_deploy",
+      "skyborne_wings:cyber_deploy2",
+      "skyborne_wings:cyber_deploy3"
+    ]
+  },
+  "cyber_hum": {
+    "subtitle": "subtitles.skyborne_wings.cyber_hum",
+    "sounds": [
+      "skyborne_wings:cyber_hum"
+    ]
+  },
+  "cyber_wind": {
+    "subtitle": "subtitles.skyborne_wings.cyber_wind",
+    "sounds": [
+      "skyborne_wings:cyber_wind"
+    ]
+  },
+  "cyber_hover": {
+    "subtitle": "subtitles.skyborne_wings.cyber_hover",
+    "sounds": [
+      "skyborne_wings:cyber_hover"
+    ]
+  },
+  "hrmm_flap": {
+    "subtitle": "subtitles.skyborne_wings.hrmm_flap",
+    "sounds": [
+      "skyborne_wings:hrmm_flap",
+      "skyborne_wings:hrmm_flap2",
+      "skyborne_wings:hrmm_flap3"
+    ]
+  },
+  "hrmm_burst": {
+    "subtitle": "subtitles.skyborne_wings.hrmm_burst",
+    "sounds": [
+      {
+        "name": "minecraft:mob/villager/yes1",
+        "volume": 0.89,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:mob/villager/yes2",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:mob/villager/haggle1",
+        "volume": 1.0,
+        "pitch": 1
+      }
+    ]
+  },
+  "hrmm_deploy": {
+    "subtitle": "subtitles.skyborne_wings.hrmm_deploy",
+    "sounds": [
+      {
+        "name": "minecraft:mob/villager/idle1",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:mob/villager/idle2",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:mob/villager/idle3",
+        "volume": 1.0,
+        "pitch": 1
+      }
+    ]
+  },
+  "hrmm_hum": {
+    "subtitle": "subtitles.skyborne_wings.hrmm_hum",
+    "sounds": [
+      "skyborne_wings:hrmm_hum"
+    ]
+  },
+  "hrmm_wind": {
+    "subtitle": "subtitles.skyborne_wings.hrmm_wind",
+    "sounds": [
+      "skyborne_wings:hrmm_wind"
+    ]
+  },
+  "hrmm_hover": {
+    "subtitle": "subtitles.skyborne_wings.hrmm_hover",
+    "sounds": [
+      "skyborne_wings:hrmm_hover"
+    ]
+  },
+  "hens_flap": {
+    "subtitle": "subtitles.skyborne_wings.hens_flap",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.53,
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.55,
+        "pitch": 0.78
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.56,
+        "pitch": 0.85
+      }
+    ]
+  },
+  "hens_burst": {
+    "subtitle": "subtitles.skyborne_wings.hens_burst",
+    "sounds": [
+      {
+        "name": "minecraft:mob/chicken/hurt1",
+        "volume": 0.67,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:mob/chicken/hurt2",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:mob/chicken/hurt1",
+        "volume": 0.71,
+        "pitch": 1.15
+      }
+    ]
+  },
+  "hens_deploy": {
+    "subtitle": "subtitles.skyborne_wings.hens_deploy",
+    "sounds": [
+      {
+        "name": "minecraft:mob/chicken/say1",
+        "volume": 1.0,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/chicken/say2",
+        "volume": 1.0,
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/chicken/say3",
+        "volume": 1.0,
+        "pitch": 0.85
+      }
+    ]
+  },
+  "hens_hum": {
+    "subtitle": "subtitles.skyborne_wings.hens_hum",
+    "sounds": [
+      "skyborne_wings:hens_hum"
+    ]
+  },
+  "hens_wind": {
+    "subtitle": "subtitles.skyborne_wings.hens_wind",
+    "sounds": [
+      "skyborne_wings:hens_wind"
+    ]
+  },
+  "hens_hover": {
+    "subtitle": "subtitles.skyborne_wings.hens_hover",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/loop",
+        "volume": 0.9,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "barn_flap": {
+    "subtitle": "subtitles.skyborne_wings.barn_flap",
+    "sounds": [
+      {
+        "name": "minecraft:block/wooden_door/close1",
+        "volume": 0.89,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/wooden_door/close2",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/wooden_door/close3",
+        "volume": 1.0,
+        "pitch": 1
+      }
+    ]
+  },
+  "barn_burst": {
+    "subtitle": "subtitles.skyborne_wings.barn_burst",
+    "sounds": [
+      {
+        "name": "minecraft:block/wooden_door/close1",
+        "volume": 1.0,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:block/wooden_door/close2",
+        "volume": 1.0,
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:block/wooden_door/close3",
+        "volume": 1.0,
+        "pitch": 0.75
+      }
+    ]
+  },
+  "barn_deploy": {
+    "subtitle": "subtitles.skyborne_wings.barn_deploy",
+    "sounds": [
+      {
+        "name": "minecraft:block/wooden_door/open1",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/wooden_door/open2",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/wooden_door/open1",
+        "volume": 1.0,
+        "pitch": 0.85
+      }
+    ]
+  },
+  "barn_hum": {
+    "subtitle": "subtitles.skyborne_wings.barn_hum",
+    "sounds": [
+      "skyborne_wings:barn_hum"
+    ]
+  },
+  "barn_wind": {
+    "subtitle": "subtitles.skyborne_wings.barn_wind",
+    "sounds": [
+      "skyborne_wings:barn_wind"
+    ]
+  },
+  "barn_hover": {
+    "subtitle": "subtitles.skyborne_wings.barn_hover",
+    "sounds": [
+      "skyborne_wings:barn_hover"
+    ]
+  },
+  "stubs_flap": {
+    "subtitle": "subtitles.skyborne_wings.stubs_flap",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.45,
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.44,
+        "pitch": 1.22
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.45,
+        "pitch": 1.26
+      }
+    ]
+  },
+  "stubs_burst": {
+    "subtitle": "subtitles.skyborne_wings.stubs_burst",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.61,
+        "pitch": 1.15
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.62,
+        "pitch": 1.22
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.63,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "stubs_deploy": {
+    "subtitle": "subtitles.skyborne_wings.stubs_deploy",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.51,
+        "pitch": 1.0
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.53,
+        "pitch": 1.05
+      },
+      {
+        "name": "minecraft:mob/bat/takeoff",
+        "volume": 0.52,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "stubs_hum": {
+    "subtitle": "subtitles.skyborne_wings.stubs_hum",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/loop",
+        "volume": 0.32,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "stubs_wind": {
+    "subtitle": "subtitles.skyborne_wings.stubs_wind",
+    "sounds": [
+      "skyborne_wings:stubs_wind"
+    ]
+  },
+  "stubs_hover": {
+    "subtitle": "subtitles.skyborne_wings.stubs_hover",
+    "sounds": [
+      {
+        "name": "minecraft:mob/bat/loop",
+        "volume": 0.64,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "laundry_flap": {
+    "subtitle": "subtitles.skyborne_wings.laundry_flap",
+    "sounds": [
+      "skyborne_wings:laundry_flap",
+      "skyborne_wings:laundry_flap2",
+      "skyborne_wings:laundry_flap3"
+    ]
+  },
+  "laundry_burst": {
+    "subtitle": "subtitles.skyborne_wings.laundry_burst",
+    "sounds": [
+      "skyborne_wings:laundry_burst",
+      "skyborne_wings:laundry_burst2",
+      "skyborne_wings:laundry_burst3"
+    ]
+  },
+  "laundry_deploy": {
+    "subtitle": "subtitles.skyborne_wings.laundry_deploy",
+    "sounds": [
+      "skyborne_wings:laundry_deploy",
+      "skyborne_wings:laundry_deploy2",
+      "skyborne_wings:laundry_deploy3"
+    ]
+  },
+  "laundry_hum": {
+    "subtitle": "subtitles.skyborne_wings.laundry_hum",
+    "sounds": [
+      "skyborne_wings:laundry_hum"
+    ]
+  },
+  "laundry_wind": {
+    "subtitle": "subtitles.skyborne_wings.laundry_wind",
+    "sounds": [
+      "skyborne_wings:laundry_wind"
+    ]
+  },
+  "laundry_hover": {
+    "subtitle": "subtitles.skyborne_wings.laundry_hover",
+    "sounds": [
+      "skyborne_wings:laundry_hover"
+    ]
+  },
+  "puffer_flap": {
+    "subtitle": "subtitles.skyborne_wings.puffer_flap",
+    "sounds": [
+      "skyborne_wings:puffer_flap",
+      "skyborne_wings:puffer_flap2",
+      "skyborne_wings:puffer_flap3"
+    ]
+  },
+  "puffer_burst": {
+    "subtitle": "subtitles.skyborne_wings.puffer_burst",
+    "sounds": [
+      "skyborne_wings:puffer_burst",
+      "skyborne_wings:puffer_burst2",
+      "skyborne_wings:puffer_burst3"
+    ]
+  },
+  "puffer_deploy": {
+    "subtitle": "subtitles.skyborne_wings.puffer_deploy",
+    "sounds": [
+      {
+        "name": "minecraft:entity/pufferfish/blow_out1",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:entity/pufferfish/blow_out2",
+        "volume": 0.95,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:entity/pufferfish/blow_out1",
+        "volume": 1.0,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "puffer_hum": {
+    "subtitle": "subtitles.skyborne_wings.puffer_hum",
+    "sounds": [
+      "skyborne_wings:puffer_hum"
+    ]
+  },
+  "puffer_wind": {
+    "subtitle": "subtitles.skyborne_wings.puffer_wind",
+    "sounds": [
+      "skyborne_wings:puffer_wind"
+    ]
+  },
+  "puffer_hover": {
+    "subtitle": "subtitles.skyborne_wings.puffer_hover",
+    "sounds": [
+      "skyborne_wings:puffer_hover"
+    ]
+  },
+  "scaffold_flap": {
+    "subtitle": "subtitles.skyborne_wings.scaffold_flap",
+    "sounds": [
+      {
+        "name": "minecraft:block/scaffold/place1",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/scaffold/place3",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/scaffold/place2",
+        "volume": 1.0,
+        "pitch": 1
+      }
+    ]
+  },
+  "scaffold_burst": {
+    "subtitle": "subtitles.skyborne_wings.scaffold_burst",
+    "sounds": [
+      {
+        "name": "minecraft:block/bamboo_wood_fence/toggle3",
+        "volume": 1.0,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:block/bamboo_wood_fence/toggle2",
+        "volume": 1.0,
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:block/bamboo_wood_fence/toggle4",
+        "volume": 1.0,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "scaffold_deploy": {
+    "subtitle": "subtitles.skyborne_wings.scaffold_deploy",
+    "sounds": [
+      {
+        "name": "minecraft:block/bamboo_wood_door/toggle4",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/bamboo_wood_door/toggle2",
+        "volume": 1.0,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/bamboo_wood_door/toggle1",
+        "volume": 1.0,
+        "pitch": 1
+      }
+    ]
+  },
+  "scaffold_hum": {
+    "subtitle": "subtitles.skyborne_wings.scaffold_hum",
+    "sounds": [
+      "skyborne_wings:scaffold_hum"
+    ]
+  },
+  "scaffold_wind": {
+    "subtitle": "subtitles.skyborne_wings.scaffold_wind",
+    "sounds": [
+      "skyborne_wings:scaffold_wind"
+    ]
+  },
+  "scaffold_hover": {
+    "subtitle": "subtitles.skyborne_wings.scaffold_hover",
+    "sounds": [
+      "skyborne_wings:scaffold_hover"
+    ]
+  }
+}
