@@ -2,43 +2,41 @@
 
 ## 1.1.1 - 2026-12-24
 
-- nearly worn wings lose durability from overheating now
-- taking off no longer adds to the wings' bond
-- flapping works at lower speeds when a server lowers the top speed
-- wing trails can be changed with a resource pack
-- wings stop working in water and lava
-- flaps don't get dropped by a lagging server any more
-- wearing two pairs no longer runs stamina and heat twice, only the first pair wears down
-- worn out wings no longer overheat you when you glide on an elytra
-- mixing a second pair into a one winged pair gives it both wings back
-- short flights count towards wear and bond now
-- with wingspanBlocks set, each half of a mixed pair is sized properly, trails too
-- the flap animation plays on every flap when the cooldown is short
-- dragon and phoenix wings say they're fireproof in the tooltip
-- packs can pick which dimensions wings overheat in, with the `skyborne_wings:overheats` dimension type tag
+- Wings stop working in water and lava.
+- Wing trails can be changed with a resource pack.
+- Data packs can choose which dimensions wings overheat in, with the `skyborne_wings:overheats` dimension type tag.
+- Dragon and Phoenix wings say "Fireproof" in the tooltip.
+- Flaps no longer get dropped on a lagging server.
+- Flapping works at lower speeds when a server lowers the top speed.
+- The flap animation plays on every flap when the cooldown is short.
+- Short flights count towards wear and bond, and taking off no longer adds to the bond by itself.
+- Nearly worn wings lose durability from overheating.
+- Worn-out wings no longer overheat you when you glide on an elytra.
+- Wearing two pairs no longer runs stamina and heat twice. Only the first pair wears down.
+- Mixing a second pair into a one-winged pair gives it both wings back.
+- With `wingspanBlocks` set, each half of a mixed pair is the right size, trails too.
 
 ## 1.1.0 - 2026-12-24
 
-- renamed to skyborne wings, the mod id is skyborne_wings now. wings and settings from 1.0.0 don't carry over
-- seven joke pairs: hrmm, hired hens, barn doors, stubs, washing day, puffers and work in progress
-- each has its own model, animations, sounds and particles, some of the sounds are vanilla ones like the villager, chicken and door
-- the full collection advancement wants all fifteen now
-- new settings for flight, durability and sound volumes, the flight and durability ones are set by the server
-- putting wings on by right click plays their own sound now instead of the armour one
-- taking off no longer costs a point of durability by itself
-- all wing sounds are about equally loud now, so most of the old eight got a bit quieter
-- void's big flap ends in dark air now instead of bubbles, and one of them no longer drags on for ten seconds
+- Renamed to Skyborne Wings. The mod id is now `skyborne_wings`, so wings and settings from 1.0.0 don't carry over.
+- Added seven joke pairs: Hrmm, Hired Hens, Barn Doors, Stubs, Washing Day, Puffers and Work in Progress. Each has its own model, animations, sounds and particles.
+- The full collection advancement now needs all fifteen pairs.
+- Added settings for flight, durability and sound volumes. The server sets the flight and durability ones.
+- Putting wings on by right-clicking plays their own sound instead of the armour one.
+- Taking off no longer costs a point of durability by itself.
+- All wing sounds are about equally loud, so most of the first eight pairs got a bit quieter.
+- Void's big flap ends in dark air instead of bubbles, and one of its sounds no longer drags on for ten seconds.
 
 ## 1.0.0 - 2026-12-22
 
-first release
+First release.
 
-- eight pairs of wings: aether, angelic, cyber, dragon, fae, phoenix, skeletal and void
-- worn in the curios back slot, chestplate stays on
-- glide like an elytra, flap with jump, hover when you're slow
-- feathers above the hunger bar show your stamina, it comes back faster on the ground
-- flames show up above them when you're overheating
-- wings wear down in flight and overheat if you stay too high in daylight
-- dye them, mix two pairs, go one-winged, put them on armour stands
-- recipes unlock once you pick up the material, plus two advancements
-- settings for wingspan, trails, glow and camera tilt
+- Eight pairs of wings: Aether, Angelic, Cyber, Dragon, Fae, Phoenix, Skeletal and Void.
+- They go in the Curios back slot, so your chestplate stays on.
+- Glide like an elytra, flap with jump, and hover when you're slow.
+- Feathers above the hunger bar show your stamina, which comes back faster on the ground.
+- Flames show up above the feathers when you're overheating.
+- Wings wear down in flight, and overheat if you stay too high in daylight.
+- Dye them, mix two pairs, go one-winged, or put them on armour stands.
+- Recipes unlock once you pick up the material. There are two advancements.
+- Settings for wingspan, trails, glow and camera tilt.
